@@ -1,0 +1,1 @@
+export const serverUrl = 'https://blog-server-1-bjz6.onrender.com'

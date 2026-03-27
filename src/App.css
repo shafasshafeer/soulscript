@@ -1,0 +1,9 @@
+.body {
+  font-family: "Poppins", sans-serif;
+ 
+}
+.trans{
+  transform: translateX(-30px);
+  margin-top: 13px;
+  color: gray;
+}
