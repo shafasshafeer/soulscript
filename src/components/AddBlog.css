@@ -1,0 +1,389 @@
+/* AddBlog.css - Premium Styles for Bootstrap Modal */
+
+/* ==================== ADD BLOG BUTTON ==================== */
+.add-blog-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.5rem;
+  background: linear-gradient(135deg, #f59e0b, #fb923c);
+  border: none;
+  border-radius: 10px;
+  color: #000000;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2);
+}
+
+.add-blog-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+}
+
+.add-blog-btn:active {
+  transform: scale(0.95);
+}
+
+.btn-icon {
+  font-size: 0.9rem;
+}
+
+/* ==================== BOOTSTRAP MODAL OVERRIDES ==================== */
+.add-blog-modal .modal-content {
+  background: linear-gradient(145deg, #1a0a0a, #2d0a0a) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6) !important;
+}
+
+.add-blog-modal .modal-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding: 1.5rem 2rem !important;
+}
+
+.add-blog-modal .modal-header .btn-close {
+  filter: invert(1) !important;
+  opacity: 0.5 !important;
+}
+
+.add-blog-modal .modal-header .btn-close:hover {
+  opacity: 1 !important;
+}
+
+.modal-title-custom {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  color: #ffffff !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+}
+
+.modal-title-icon {
+  color: #f59e0b !important;
+  font-size: 1.3rem !important;
+}
+
+.add-blog-modal .modal-body {
+  padding: 2rem !important;
+}
+
+.add-blog-modal .modal-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding: 1.5rem 2rem !important;
+  gap: 1rem !important;
+}
+
+/* ==================== MODAL BODY GRID ==================== */
+.blog-form-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 2rem !important;
+}
+
+/* ==================== IMAGE UPLOAD ==================== */
+.image-upload-section {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.image-upload-label {
+  cursor: pointer !important;
+  height: 100% !important;
+}
+
+.image-preview-wrapper {
+  position: relative !important;
+  width: 100% !important;
+  height: 380px !important;
+  border: 2px dashed rgba(255, 255, 255, 0.1) !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  transition: all 0.3s ease !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
+.image-preview-wrapper:hover {
+  border-color: rgba(245, 158, 11, 0.3) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.image-preview {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.image-placeholder {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  color: #6b7280 !important;
+  gap: 0.75rem !important;
+}
+
+.placeholder-icon {
+  font-size: 4rem !important;
+  color: #f59e0b !important;
+  opacity: 0.5 !important;
+}
+
+.image-placeholder span {
+  font-size: 1rem !important;
+}
+
+.placeholder-sub {
+  font-size: 0.8rem !important;
+  color: #4b5563 !important;
+}
+
+.image-upload-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(4px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0 !important;
+  transition: all 0.3s ease !important;
+  gap: 0.3rem !important;
+  color: #ffffff !important;
+}
+
+.image-preview-wrapper:hover .image-upload-overlay {
+  opacity: 1 !important;
+}
+
+.overlay-icon {
+  font-size: 2rem !important;
+  color: #f59e0b !important;
+}
+
+.image-upload-overlay span {
+  font-size: 0.9rem !important;
+}
+
+/* ==================== FORM FIELDS ==================== */
+.form-fields-section {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.form-field-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.25rem !important;
+}
+
+.form-field {
+  position: relative !important;
+  display: flex !important;
+  align-items: flex-start !important;
+}
+
+.field-icon-wrapper {
+  position: absolute !important;
+  left: 1rem !important;
+  top: 0.85rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 1 !important;
+}
+
+.field-icon-wrapper.textarea-icon {
+  top: 1rem !important;
+}
+
+.field-icon {
+  color: #6b7280 !important;
+  font-size: 1rem !important;
+  transition: color 0.3s ease !important;
+}
+
+.form-field:focus-within .field-icon {
+  color: #f59e0b !important;
+}
+
+.form-input-premium {
+  width: 100% !important;
+  padding: 1rem 1rem 1rem 3.5rem !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 2px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 12px !important;
+  color: #ffffff !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+  outline: none !important;
+}
+
+.form-input-premium::placeholder {
+  color: #6b7280 !important;
+}
+
+.form-input-premium:focus {
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.08) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.form-textarea-premium {
+  width: 100% !important;
+  padding: 1rem 1rem 1rem 3.5rem !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 2px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 12px !important;
+  color: #ffffff !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+  outline: none !important;
+  resize: vertical !important;
+  min-height: 150px !important;
+  font-family: inherit !important;
+}
+
+.form-textarea-premium::placeholder {
+  color: #6b7280 !important;
+}
+
+.form-textarea-premium:focus {
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.08) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ==================== MODAL FOOTER BUTTONS ==================== */
+.btn-cancel-modal {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #9ca3af !important;
+  padding: 0.6rem 1.5rem !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-cancel-modal:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.btn-submit-modal {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  padding: 0.6rem 1.5rem !important;
+  background: linear-gradient(135deg, #f59e0b, #fb923c) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-submit-modal:hover:not(:disabled) {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3) !important;
+  background: linear-gradient(135deg, #f59e0b, #fb923c) !important;
+}
+
+.btn-submit-modal:disabled {
+  opacity: 0.7 !important;
+  cursor: not-allowed !important;
+}
+
+.loader-small {
+  width: 22px !important;
+  height: 22px !important;
+  border: 3px solid rgba(0, 0, 0, 0.2) !important;
+  border-top: 3px solid #000000 !important;
+  border-radius: 50% !important;
+  animation: spin 0.8s linear infinite !important;
+  display: inline-block !important;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .blog-form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  .image-preview-wrapper {
+    height: 250px !important;
+  }
+
+  .add-blog-modal .modal-header {
+    padding: 1.25rem 1.5rem !important;
+  }
+
+  .add-blog-modal .modal-body {
+    padding: 1.5rem !important;
+  }
+
+  .add-blog-modal .modal-footer {
+    padding: 1.25rem 1.5rem !important;
+  }
+
+  .modal-title-custom {
+    font-size: 1.2rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .add-blog-modal .modal-header {
+    padding: 1rem 1.25rem !important;
+  }
+
+  .add-blog-modal .modal-body {
+    padding: 1rem !important;
+  }
+
+  .add-blog-modal .modal-footer {
+    padding: 1rem 1.25rem !important;
+    flex-direction: column !important;
+  }
+
+  .btn-cancel-modal,
+  .btn-submit-modal {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .image-preview-wrapper {
+    height: 200px !important;
+  }
+
+  .form-input-premium,
+  .form-textarea-premium {
+    padding: 0.8rem 0.8rem 0.8rem 2.8rem !important;
+    font-size: 0.9rem !important;
+  }
+
+  .field-icon-wrapper {
+    left: 0.75rem !important;
+  }
+
+  .field-icon {
+    font-size: 0.9rem !important;
+  }
+
+  .modal-title-custom {
+    font-size: 1.1rem !important;
+  }
+
+  .placeholder-icon {
+    font-size: 3rem !important;
+  }
+}

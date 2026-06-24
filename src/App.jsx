@@ -42,13 +42,12 @@ const {loginResponse}=useContext(loginContext)
         <Route path='login' element={<Auth />} />
         <Route path='blog' element={<Blog />} />
         <Route path='testimonial' element={<TestimonialPage />} />
-        <Route path='dashbord' element={loginResponse?<Dashbord />:<PageNotFound /> } />
+        <Route path='dashboard' element={loginResponse?<Dashbord />:<PageNotFound /> } />
         <Route path='readhistory' element={<ReadHistory />} />
         <Route path='pgn' element={<PageNotFound />} />
 
       </Routes>
-
-      <Footer/>
+<Footer/>
 
     </>
   )
