@@ -1,124 +1,10 @@
-// import {React,useState} from 'react'
-// import Card from 'react-bootstrap/Card';
-// import Modal from 'react-bootstrap/Modal';
-// import { serverUrl } from '../services/ServerUrl';
-// import { historyApi } from '../services/allApis';
-
-
-// function BlogCard({blog}) {
-
-
-
-//   const [show, setShow] = useState(false);
-
-//   const handleClose = () => setShow(false);
-//   const handleShow = async () => {
-    
-//     setShow(true);
-  
-//   const {title,authorname}=blog
-// //  console.log(title,authorname);
-  
-// const token = JSON.parse(sessionStorage.getItem("token"))
-
-// if(token){
-
-//   const reqHeader = {
-
-//       "Content-Type": "application/json",
-//        "Authorization": `Bearer ${token}`
-
-//   }
-
-//   const reqBody = {title,authorname}
-
-  
-
-//     const result = await historyApi(reqBody,reqHeader)
-//     // console.log(result);
-    
-  
-
-    
- 
-
-// }
-
-
-
-//   }
-
-
-//   return (
-//     <>  <div  className=' mt-5 '>
-
-//         <Card onClick={handleShow} style={{ width: '100%' }}>
-//           <Card.Img height={'250px'} variant="top" src= {`${serverUrl}/uploads/${blog.blogImage}`}/>
-//           <Card.Body>
-//             <Card.Title>
-//               <p style={{ textAlign: 'center' }}>{blog?.title}</p>
-//             </Card.Title>
-//             <Card.Text>
-//             {blog?.category}
-//             </Card.Text>
-//           </Card.Body>
-//         </Card> 
-
-
-//       </div>
-
-
-//       <div>
-
-//         <Modal show={show} onHide={handleClose} size='lg'>
-//           <Modal.Header closeButton>
-//             <Modal.Title className='text-warning'>{blog?.title}</Modal.Title>
-//           </Modal.Header>
-//           <Modal.Body>
-
-//             <img src={`${serverUrl}/uploads/${blog.blogImage}`} alt="" width={'100%'} />
-
-
-//             <div className='mt-3'>
-//               <span className='ms-2'> by</span> <span className='fw-bolder ms-2 '>{blog.authorname} </span>
-//               <div>published on {new Date(blog?.createdAt).toLocaleDateString()}</div>
-
-//               <div className='mt-5'> <p>{blog?.content}</p></div>
-
-//             </div>
-
-//           </Modal.Body>
-
-//         </Modal>
-
-
-
-
-
-
-//       </div>
-// </>
-//   )
-// }
-
-// export default BlogCard
-
-
-
-
-
-
-
-
-
-
-
-
 import React, { useState } from 'react'
 import { Card, Modal } from 'react-bootstrap'
 import { FaUser, FaCalendar, FaBookOpen, FaEye, FaHeart, FaShare, FaTimes } from 'react-icons/fa'
 import { serverUrl } from '../services/ServerUrl'
 import { historyApi } from '../services/allApis'
+import { ToastContainer, toast } from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.css'
 import './BlogCard.css'
 
 function BlogCard({ blog }) {
@@ -140,13 +26,24 @@ function BlogCard({ blog }) {
         "Authorization": `Bearer ${token}`
       }
       const reqBody = { title, authorname }
-      await historyApi(reqBody, reqHeader)
+      try {
+        await historyApi(reqBody, reqHeader)
+      } catch (error) {
+        toast.error("Failed to save history", {
+          autoClose: 2000
+        })
+      }
     }
   }
 
   const handleLike = () => {
     setIsLiked(!isLiked)
     setLikeCount(isLiked ? likeCount - 1 : likeCount + 1)
+    if (!isLiked) {
+      toast.success("You liked this blog! ❤️", {
+        autoClose: 1500
+      })
+    }
   }
 
   const handleShare = () => {
@@ -158,39 +55,40 @@ function BlogCard({ blog }) {
       }).catch(() => console.log('Share cancelled'))
     } else {
       navigator.clipboard.writeText(window.location.href)
-      alert('Link copied to clipboard!')
+      toast.success("Link copied to clipboard! 📋", {
+        autoClose: 1500
+      })
     }
   }
 
-  // Generate SVG fallback image (NO external URLs)
+  // Generate SVG fallback image (Light theme)
   const generateFallbackImage = (text = 'No Image') => {
     const encodedText = encodeURIComponent(text || 'No Image')
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">
         <defs>
           <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" style="stop-color:#1a0a0a;stop-opacity:1" />
-            <stop offset="100%" style="stop-color:#2d0a0a;stop-opacity:1" />
+            <stop offset="0%" style="stop-color:#f5f7fa;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#c3cfe2;stop-opacity:1" />
           </linearGradient>
           <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:0.4" />
-            <stop offset="100%" style="stop-color:#fb923c;stop-opacity:0.4" />
+            <stop offset="0%" style="stop-color:#667eea;stop-opacity:0.4" />
+            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:0.4" />
           </linearGradient>
         </defs>
         <rect width="400" height="300" fill="url(#bgGrad)" />
         <rect x="30" y="30" width="340" height="240" rx="12" 
               fill="none" stroke="url(#borderGrad)" stroke-width="2" />
         <text x="200" y="140" font-family="Arial" font-size="48" 
-              text-anchor="middle" fill="#f59e0b" opacity="0.8">📝</text>
+              text-anchor="middle" fill="#667eea" opacity="0.8">📝</text>
         <text x="200" y="190" font-family="Arial" font-size="16" 
-              text-anchor="middle" fill="#9ca3af">${encodedText}</text>
+              text-anchor="middle" fill="#636e72">${encodedText}</text>
       </svg>
     `)}`
   }
 
   // Get image source with fallback
   const getImageSrc = () => {
-    // If there's an error or no image, use SVG fallback
     if (imgError || !blog?.blogImage) {
       return generateFallbackImage(blog?.title || 'Blog Post')
     }
@@ -210,7 +108,7 @@ function BlogCard({ blog }) {
               onError={(e) => {
                 setImgError(true)
                 e.target.src = generateFallbackImage(blog?.title || 'Blog Post')
-                e.target.onerror = null // Prevent infinite loop
+                e.target.onerror = null
               }}
               loading="lazy"
             />
@@ -329,6 +227,19 @@ function BlogCard({ blog }) {
           </div>
         </Modal.Body>
       </Modal>
+
+      <ToastContainer
+        position="top-right"
+        autoClose={2000}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+      />
     </>
   )
 }

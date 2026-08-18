@@ -1,172 +1,275 @@
 // import React, { useState, useEffect, useContext } from 'react'
-// import { createRequestHandler, Link } from 'react-router-dom'
-// import { FaRegEdit } from "react-icons/fa";
-// import { MdDelete } from "react-icons/md";
-// import Button from 'react-bootstrap/Button';
-// import Modal from 'react-bootstrap/Modal';
-// import AddBlog from './AddBlog';
-// import EditBlog from './EditBlog';
-// import { deleteBlogApi, myBlogApi } from '../services/allApis';
-// import { addContext, editContext, profileContext } from '../context/ContextShare';
-
-
-
-
-
-
-
-
+// import { Link } from 'react-router-dom'
+// import { FaRegEdit, FaPlus, FaBlog, FaUser, FaCalendar, FaTrash, FaEdit, FaSearch } from 'react-icons/fa'
+// import { MdDelete } from "react-icons/md"
+// import Button from 'react-bootstrap/Button'
+// import Modal from 'react-bootstrap/Modal'
+// import { ToastContainer, toast } from 'react-toastify'
+// import 'react-toastify/dist/ReactToastify.css'
+// import AddBlog from './AddBlog'
+// import EditBlog from './EditBlog'
+// import { deleteBlogApi, myBlogApi } from '../services/allApis'
+// import { addContext, editContext, profileContext } from '../context/ContextShare'
+// import './MyBlog.css'
 
 // function MyBlog() {
-
-//   const [myblogs, setMyBlogs] = useState([]);
+//   const [myblogs, setMyBlogs] = useState([])
+//   const [deleteStatus, setDeleteStatus] = useState(false)
+//   const [username, setUsername] = useState("")
+//   const [searchTerm, setSearchTerm] = useState("")
+//   const [filteredBlogs, setFilteredBlogs] = useState([])
+//   const [showDeleteModal, setShowDeleteModal] = useState(false)
+//   const [selectedBlogId, setSelectedBlogId] = useState(null)
+//   const [isLoading, setIsLoading] = useState(false)
 
 //   const { addResponse } = useContext(addContext)
-
 //   const { editResponse } = useContext(editContext)
-
-//   const {profileResponse}=useContext(profileContext)
-
-//   const [deleteStatus, setDeleteStatus] = useState(false)
-
-//   const [username,setUsername] = useState("")
-
+//   const { profileResponse } = useContext(profileContext)
 
 //   const DeleteBlog = async (id) => {
-
-//     const result = await deleteBlogApi(id)
-
-//     if (result.status == 200) {
-//       setDeleteStatus(true)
+//     setIsLoading(true)
+//     try {
+//       const result = await deleteBlogApi(id)
+//       if (result.status === 200) {
+//         setDeleteStatus(true)
+//         setShowDeleteModal(false)
+//         toast.success("Blog deleted successfully! 🗑️", {
+//           autoClose: 2000
+//         })
+//       } else {
+//         toast.error("Failed to delete blog", {
+//           autoClose: 2000
+//         })
+//       }
+//     } catch (error) {
+//       console.error("Delete error:", error)
+//       toast.error("Network error. Please try again.", {
+//         autoClose: 2000
+//       })
+//     } finally {
+//       setIsLoading(false)
 //     }
-
 //   }
 
-
-
-
 //   const UserBlog = async () => {
-
-
-
 //     const token = JSON.parse(sessionStorage.getItem("token"))
-
 //     if (token) {
-
 //       const reqHeader = {
 //         'Content-Type': 'application/json',
 //         'Authorization': `Bearer ${token}`
 //       }
-
-//       const result = await myBlogApi(reqHeader)
-
-//       // console.log(result);
-
-//       setMyBlogs(result.data)
-
-
+//       try {
+//         const result = await myBlogApi(reqHeader)
+//         setMyBlogs(result.data)
+//         setFilteredBlogs(result.data)
+//       } catch (error) {
+//         console.error("Fetch error:", error)
+//         toast.error("Failed to load blogs", {
+//           autoClose: 2000
+//         })
+//       }
 //     }
-
-
-
-
-
-
-
-
 //   }
 
-
 //   useEffect(() => {
-
 //     UserBlog()
 //     setDeleteStatus(false)
-
 //   }, [addResponse, deleteStatus, editResponse])
 
+//   useEffect(() => {
+//     const user = JSON.parse(sessionStorage.getItem("existingUser"))
+//     setUsername(user?.username || "User")
+//   }, [profileResponse])
 
+//   useEffect(() => {
+//     if (searchTerm.trim() === "") {
+//       setFilteredBlogs(myblogs)
+//     } else {
+//       const filtered = myblogs.filter(blog =>
+//         blog.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+//         blog.authorname?.toLowerCase().includes(searchTerm.toLowerCase())
+//       )
+//       setFilteredBlogs(filtered)
+//     }
+//   }, [searchTerm, myblogs])
 
-// useEffect(()=>{
+//   const handleDeleteClick = (id) => {
+//     setSelectedBlogId(id)
+//     setShowDeleteModal(true)
+//   }
 
-//   setUsername(JSON.parse(sessionStorage.getItem("existingUser")).username)
-
-
-
-// },[profileResponse])
-
-
-
+//   const confirmDelete = () => {
+//     if (selectedBlogId) {
+//       DeleteBlog(selectedBlogId)
+//     }
+//   }
 
 //   return (
 //     <>
-
-//       <div className='card border-2 shadow ms-5 pb-5 px-4 '>
-
-
-//         <div style={{ display: 'flex', justifyContent: "space-between", marginRight: '50px' }} className='mt-3'>
- 
-//           <h1>Welcome <span className='text-warning'>{username}</span></h1>
-//           <div className='d-flex'>
-            
-  
-  
-//             <span><AddBlog /></span>
-  
+//       <div className="myblog-wrapper">
+//         {/* Header Section */}
+//         <div className="myblog-header">
+//           <div className="header-top">
+//             <div className="welcome-section">
+//               <h1 className="welcome-title">
+//                 Welcome back, <span className="username-highlight">{username}</span>
+//               </h1>
+//               <p className="welcome-subtitle">
+//                 <FaBlog className="subtitle-icon" />
+//                 Manage your blog posts
+//               </p>
+//             </div>
+//             <div className="header-actions">
+//               <AddBlog />
+//             </div>
 //           </div>
 
-          
+//           {/* Search Bar */}
+//           <div className="search-wrapper">
+//             <div className="search-container">
+//               <FaSearch className="search-icon" />
+//               <input
+//                 className="search-input"
+//                 type="text"
+//                 placeholder="Search your blogs..."
+//                 value={searchTerm}
+//                 onChange={(e) => setSearchTerm(e.target.value)}
+//               />
+//               {searchTerm && (
+//                 <button 
+//                   className="clear-search"
+//                   onClick={() => setSearchTerm("")}
+//                   type="button"
+//                 >
+//                   ✕
+//                 </button>
+//               )}
+//             </div>
+//           </div>
 //         </div>
 
-//         <h3 className='ms-5'>My Blogs</h3>
+//         {/* Blogs List */}
+//         <div className="myblog-content">
+//           <div className="blogs-header">
+//             <h3 className="blogs-title">
+//               <FaBlog className="title-icon" />
+//               My Blogs ({filteredBlogs?.length || 0})
+//             </h3>
+//           </div>
 
-
-//         {myblogs?.length > 0 ? <div className='card bg-light ms-5'>
-//           {myblogs?.map((item) => (
-//             <div className='px-3' style={{ display: 'flex', justifyContent: 'space-between' }} key={item._id}>
-//               <div className='mt-3'>
-//                 <h3 className='text-info'>{item.title}</h3>
-//                 <p>{item.authorname} <span className='text-danger'> {new Date(item.createdAt).toLocaleDateString()}</span></p>
-
-//               </div>
-
-//               <div>
-
-//                 <button style={{ marginTop: '30px' }} className=' btn text-info '><  EditBlog blog={item} /></button>
-
-//                 <button style={{ marginTop: '30px' }} className=' btn text-danger ' onClick={() => DeleteBlog(item._id)}><MdDelete /></button>
-
-//               </div>
-
+//           {filteredBlogs?.length > 0 ? (
+//             <div className="blogs-list">
+//               {filteredBlogs.map((item) => (
+//                 <div className="blog-item" key={item._id}>
+//                   <div className="blog-item-content">
+//                     <div className="blog-info">
+//                       <h4 className="blog-title">{item.title}</h4>
+//                       <div className="blog-meta">
+//                         <span className="blog-author">
+//                           <FaUser className="meta-icon" />
+//                           {item.authorname}
+//                         </span>
+//                         <span className="blog-date">
+//                           <FaCalendar className="meta-icon" />
+//                           {new Date(item.createdAt).toLocaleDateString('en-US', {
+//                             year: 'numeric',
+//                             month: 'short',
+//                             day: 'numeric'
+//                           })}
+//                         </span>
+//                       </div>
+//                     </div>
+//                     <div className="blog-actions">
+//                       {/* Edit Blog - Wrapped in div to prevent button nesting */}
+//                       <div className="action-wrapper edit-wrapper">
+//                         <EditBlog blog={item} />
+//                       </div>
+//                       {/* Delete Blog */}
+//                       <button 
+//                         className="action-btn delete-btn" 
+//                         onClick={() => handleDeleteClick(item._id)}
+//                         type="button"
+//                         aria-label="Delete blog"
+//                       >
+//                         <MdDelete className="action-icon" />
+//                       </button>
+//                     </div>
+//                   </div>
+//                 </div>
+//               ))}
 //             </div>
-//           ))
-//           }
-//         </div> : <p>Nothing to display</p>}
-
-
+//           ) : (
+//             <div className="empty-state">
+//               <div className="empty-icon">📝</div>
+//               <h4 className="empty-title">No Blogs Yet</h4>
+//               <p className="empty-text">Start writing your first blog post today!</p>
+//               <div className="empty-action">
+//               </div>
+//             </div>
+//           )}
+//         </div>
 //       </div>
 
+//       {/* Delete Confirmation Modal */}
+//       <Modal 
+//         show={showDeleteModal} 
+//         onHide={() => setShowDeleteModal(false)} 
+//         centered 
+//         className="delete-modal"
+//         backdrop="static"
+//       >
+//         <Modal.Header closeButton className="delete-modal-header">
+//           <Modal.Title className="delete-modal-title">
+//             <FaTrash className="delete-icon" />
+//             Confirm Delete
+//           </Modal.Title>
+//         </Modal.Header>
+//         <Modal.Body className="delete-modal-body">
+//           <p className="delete-confirm-text">
+//             Are you sure you want to delete this blog post?
+//           </p>
+//           <p className="delete-warning-text">
+//             This action cannot be undone.
+//           </p>
+//         </Modal.Body>
+//         <Modal.Footer className="delete-modal-footer">
+//           <Button 
+//             variant="secondary" 
+//             className="cancel-btn"
+//             onClick={() => setShowDeleteModal(false)}
+//           >
+//             Cancel
+//           </Button>
+//           <Button 
+//             variant="danger" 
+//             className="confirm-delete-btn"
+//             onClick={confirmDelete}
+//             disabled={isLoading}
+//           >
+//             {isLoading ? (
+//               <span className="loader-small"></span>
+//             ) : (
+//               <>
+//                 <FaTrash className="btn-icon" />
+//                 Delete Blog
+//               </>
+//             )}
+//           </Button>
+//         </Modal.Footer>
+//       </Modal>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+//       <ToastContainer
+//         position="top-right"
+//         autoClose={2000}
+//         hideProgressBar={false}
+//         newestOnTop
+//         closeOnClick
+//         rtl={false}
+//         pauseOnFocusLoss
+//         draggable
+//         pauseOnHover
+//         theme="light"
+//       />
 //     </>
 //   )
 // }
@@ -189,7 +292,7 @@ import { FaRegEdit, FaPlus, FaBlog, FaUser, FaCalendar, FaTrash, FaEdit, FaSearc
 import { MdDelete } from "react-icons/md"
 import Button from 'react-bootstrap/Button'
 import Modal from 'react-bootstrap/Modal'
-import { ToastContainer, toast } from 'react-toastify'
+import { toast } from 'react-toastify'  // ✅ Only import toast, NOT ToastContainer
 import 'react-toastify/dist/ReactToastify.css'
 import AddBlog from './AddBlog'
 import EditBlog from './EditBlog'
@@ -218,11 +321,19 @@ function MyBlog() {
       if (result.status === 200) {
         setDeleteStatus(true)
         setShowDeleteModal(false)
-        toast.success("Blog deleted successfully! 🗑️")
+        toast.success("Blog deleted successfully! 🗑️", {
+          autoClose: 2000
+        })
+      } else {
+        toast.error("Failed to delete blog", {
+          autoClose: 2000
+        })
       }
     } catch (error) {
       console.error("Delete error:", error)
-      toast.error("Failed to delete blog")
+      toast.error("Network error. Please try again.", {
+        autoClose: 2000
+      })
     } finally {
       setIsLoading(false)
     }
@@ -241,6 +352,9 @@ function MyBlog() {
         setFilteredBlogs(result.data)
       } catch (error) {
         console.error("Fetch error:", error)
+        toast.error("Failed to load blogs", {
+          autoClose: 2000
+        })
       }
     }
   }
@@ -286,7 +400,7 @@ function MyBlog() {
           <div className="header-top">
             <div className="welcome-section">
               <h1 className="welcome-title">
-                Welcome, <span className="username-highlight">{username}</span>
+                Welcome back, <span className="username-highlight">{username}</span>
               </h1>
               <p className="welcome-subtitle">
                 <FaBlog className="subtitle-icon" />
@@ -354,24 +468,19 @@ function MyBlog() {
                       </div>
                     </div>
                     <div className="blog-actions">
-                      {/* ✅ FIXED: Changed from button to div - No button inside button */}
-                      <div className="action-btn edit-btn">
+                      {/* Edit Blog - Wrapped in div to prevent button nesting */}
+                      <div className="action-wrapper edit-wrapper">
                         <EditBlog blog={item} />
                       </div>
-                      {/* ✅ FIXED: Changed from button to div */}
-                      <div 
+                      {/* Delete Blog */}
+                      <button 
                         className="action-btn delete-btn" 
                         onClick={() => handleDeleteClick(item._id)}
-                        role="button"
-                        tabIndex={0}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            handleDeleteClick(item._id)
-                          }
-                        }}
+                        type="button"
+                        aria-label="Delete blog"
                       >
                         <MdDelete className="action-icon" />
-                      </div>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -382,7 +491,8 @@ function MyBlog() {
               <div className="empty-icon">📝</div>
               <h4 className="empty-title">No Blogs Yet</h4>
               <p className="empty-text">Start writing your first blog post today!</p>
-              <AddBlog />
+              <div className="empty-action">
+              </div>
             </div>
           )}
         </div>
@@ -436,18 +546,7 @@ function MyBlog() {
         </Modal.Footer>
       </Modal>
 
-      <ToastContainer
-        position="top-right"
-        autoClose={1500}
-        hideProgressBar={false}
-        newestOnTop
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="dark"
-      />
+      {/* ❌ REMOVED ToastContainer from here */}
     </>
   )
 }

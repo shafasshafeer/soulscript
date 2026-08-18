@@ -1,64 +1,6 @@
-// import React from 'react'
-// import { Link } from 'react-router-dom'
-
-// function PageNotFound() {
-//   return (
-//     <>
-
-
-
-// <div className='d-flex justify-content-center align-items-center' style={{width:'100%',height:'100vh'}}>
-
-
-// <div className='row'>
-
-//   <div className="col-md-1"></div>
-//     <div className="col-md-10">
-
-//       <img style={{width:'100%', height:'450px'}} src="https://images.squarespace-cdn.com/content/v1/6006dd43893bc73c30c23d0d/1611062696335-6GPMFGGT0LNC898XH6OS/ezgif.com-crop.gif" alt="" />
-//       <h1 className='mt-3 text-center' style={{fontWeight:'800'}}>Look like your lost</h1>
-//       <h4 className='text-center'> the page you are looking is unavailable</h4>
-
-// <Link to={'/'}>
-
-//   <button className='btn btn-warning mt-5 ms-5 ' >Back to home</button>
-// </Link>
-
-//     </div>
-//   <div className="col-md-1"></div>
-
-// </div>
-
-// </div>
-
-
-
-
-
-
-//     </>
-//   )
-// }
-
-// export default PageNotFound
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { FaHome, FaArrowLeft, FaExclamationTriangle, FaSearch } from 'react-icons/fa'
+import { FaHome, FaArrowLeft, FaExclamationTriangle, FaSearch, FaCompass } from 'react-icons/fa'
 import './PageNotFound.css'
 
 function PageNotFound() {
@@ -75,11 +17,11 @@ function PageNotFound() {
 
           {/* Main Content */}
           <div className="not-found-main">
-            {/* 404 Number */}
+            {/* 404 Number with SVG Compass */}
             <div className="not-found-number">
               <span className="digit">4</span>
               <span className="digit zero">
-                <FaExclamationTriangle className="zero-icon" />
+                <FaCompass className="zero-icon" />
               </span>
               <span className="digit">4</span>
             </div>
@@ -103,7 +45,7 @@ function PageNotFound() {
                   placeholder="Search for blogs..." 
                   className="search-input"
                 />
-                <button className="search-btn">
+                <button className="search-btn" type="button">
                   Search
                 </button>
               </div>
@@ -118,6 +60,7 @@ function PageNotFound() {
               <button 
                 className="btn-secondary"
                 onClick={() => window.history.back()}
+                type="button"
               >
                 <FaArrowLeft className="btn-icon" />
                 Go Back
@@ -126,16 +69,19 @@ function PageNotFound() {
 
             {/* Helpful Links */}
             <div className="not-found-links">
-              <p className="links-title">You might want to visit:</p>
+              <p className="links-title">✨ You might want to visit:</p>
               <div className="links-grid">
                 <Link to="/blog" className="help-link">
-                  📚 Browse Blogs
+                  <span className="link-emoji">📚</span>
+                  Browse Blogs
                 </Link>
                 <Link to="/dashboard" className="help-link">
-                  📊 Dashboard
+                  <span className="link-emoji">📊</span>
+                  Dashboard
                 </Link>
                 <Link to="/contact" className="help-link">
-                  📧 Contact Us
+                  <span className="link-emoji">📧</span>
+                  Contact Us
                 </Link>
               </div>
             </div>

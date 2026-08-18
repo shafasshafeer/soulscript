@@ -1,210 +1,8 @@
-// import React from 'react'
-// import Profile from '../components/Profile'
-// import AddBlog from '../components/AddBlog'
-// import MyBlog from '../components/MyBlog'
-// import Header from '../Header'
-// import { Form, Link } from 'react-router-dom'
-// import Button from 'react-bootstrap/Button';
-// import Modal from 'react-bootstrap/Modal';
-// import { useState } from 'react';
-// import { toast, ToastContainer } from 'react-toastify'
-// import { AddTestimonialsApi } from '../services/allApis'
-
-// function Dashbord() {
-
-
-
-
-
-//   const [testimonialData, setTestimonialData] = useState({
-//     feedback: "",
-//     rating: ""
-//   })
-
-//   const [show, setShow] = useState(false);
-
-//   const handleClose = () => {
-//     setTestimonialData({
-//       feedback: "",
-//       rating: ""
-//     })
-//     setShow(false);
-//   }
-//   const handleShow = () => setShow(true);
-
-
-//   const handleClose1 = () => {
-//     setTestimonialData({
-//       feedback: "",
-//       rating: ""
-//     })
-//   }
-
-//   const addTestimonial = async () => {
-
-//     const { feedback, rating } = testimonialData
-//     if (!feedback || !rating) {
-
-//       toast.warning("please fill all the fields")
-
-//       return
-
-//     }
-
-//     const token = JSON.parse(sessionStorage.getItem("token")
-//     )
-
-//     if (token) {
-
-//       const reqHeader = {
-
-//         "Content-Type": "Application/json",
-//         "Authorization": `Bearer ${token}`
-//       }
-
-
-//       const result = await AddTestimonialsApi(testimonialData, reqHeader)
-
-
-   
-
-//         if (result.status == 200) {
-//           toast.success("testimonial added successfully")
-//           setTestimonialData({
-//       feedback: "",
-//       rating: ""
-//     })
-//           handleClose()
-//         }
-// else{
-
-//   toast.error("somthing wrong")
-// }
-     
-
-
-
-
-
-
-//     }
-
-//   }
-
-
-//   return (
-//     <>
-
-
-//       <Header />
-
-
-//       {/* <AddBlog/> */}
-
-//       <div className="row px-5">
-//         <div className="col-md-8 mt-5 px-3">
-//           <MyBlog />
-//         </div>
-
-//         <div className="col-md-4">
-//           <Profile />
-//         </div>
-//       </div>
-
-
-//       <div className="row">
-//         <div className="col-md-6 mt-5">
-
-//           <Link to={'/readhistory'}>
-//             <button style={{ width: "300px" }} className='btn btn-success ms-5'>
-//               Read History
-//             </button>
-
-//           </Link>
-
-//           {/* <Link to={'/testimonial'}>
-//   <button style={{width:"300px"}} className='btn btn-primary ms-5 '>
-//    Testimonials
-//   </button>
-// </Link> */}
-
-
-
-//           <Button className='ms-5' variant="primary" onClick={handleShow}>
-//             Add Review
-//           </Button>
-
-//           <Modal show={show} onHide={handleClose}>
-//             <Modal.Header closeButton>
-//               <Modal.Title>add review to blogs</Modal.Title>
-//             </Modal.Header>
-
-//             <Modal.Body>
-
-//               <form >
-//                 <input value={testimonialData.feedback} onChange={(e) => setTestimonialData({ ...testimonialData, feedback: e.target.value })} style={{ width: "300px", height: "" }} className='mt-3' placeholder='feedback' type="text" />
-
-//                 <select value={testimonialData.rating} onChange={(e) => setTestimonialData({ ...testimonialData, rating: e.target.value })} className='mt-2' >
-
-//                   <option>choose your rating</option>
-//                   <option value="5">Excellent</option>
-//                   <option value="4">good</option>
-//                   <option value="3">average</option>
-//                   <option value="2">bad</option>
-
-//                 </select>
-
-//               </form>
-
-//             </Modal.Body>
-//             <Modal.Footer>
-//               <Button variant="secondary" onClick={handleClose1}>
-//                 Cancel
-//               </Button>
-//               <Button variant="primary" onClick={addTestimonial}>
-//                 Add Review
-//               </Button>
-//             </Modal.Footer>
-//           </Modal>
-
-//         </div>
-//         <div className="col-md-6 mt-5">
-
-
-//         </div>
-//       </div>
-
-//     </>
-
-
-
-
-
-
-
-
-//   )
-// }
-
-// export default Dashbord
-
-
-
-
-
-
-
-
-
-
-
-
-
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { toast, ToastContainer } from 'react-toastify'
+import { toast } from 'react-toastify'  // ✅ Keep ToastContainer here
 import 'react-toastify/dist/ReactToastify.css'
-import { FaStar, FaHistory, FaPlus, FaTimes, FaUser, FaBlog, FaComments, FaArrowRight } from 'react-icons/fa'
+import { FaStar, FaHistory, FaPlus, FaTimes, FaUser, FaBlog, FaComments, FaArrowRight, FaChartLine } from 'react-icons/fa'
 import Profile from '../components/Profile'
 import AddBlog from '../components/AddBlog'
 import MyBlog from '../components/MyBlog'
@@ -318,6 +116,15 @@ function Dashboard() {
               <p className="stat-label">Reviews</p>
             </div>
           </div>
+          <div className="stat-card">
+            <div className="stat-icon-wrapper rating-icon">
+              <FaChartLine className="stat-icon" />
+            </div>
+            <div className="stat-info">
+              <h3 className="stat-number">4.8</h3>
+              <p className="stat-label">Avg Rating</p>
+            </div>
+          </div>
         </div>
 
         {/* Main Content */}
@@ -329,10 +136,9 @@ function Dashboard() {
                 <FaBlog className="section-icon" />
                 My Blogs
               </h2>
-              {/* <Link to="/add-blog" className="add-blog-btn">
-                <FaPlus className="btn-icon" />
-                Add New Blog
-              </Link> */}
+              <div className="section-actions">
+                {/* <AddBlog /> */}
+              </div>
             </div>
             <div className="my-blogs-wrapper">
               <MyBlog />
@@ -351,7 +157,7 @@ function Dashboard() {
               <h3 className="actions-title">Quick Actions</h3>
               
               <Link to="/readhistory" className="action-card history-action">
-                <div className="action-icon-wrapper">
+                <div className="action-icon-wrapper history-icon-wrapper">
                   <FaHistory className="action-icon" />
                 </div>
                 <div className="action-info">
@@ -361,7 +167,7 @@ function Dashboard() {
                 <FaArrowRight className="action-arrow" />
               </Link>
 
-              <button className="action-card review-action" onClick={handleShow}>
+              <button className="action-card review-action" onClick={handleShow} type="button">
                 <div className="action-icon-wrapper review-icon-wrapper">
                   <FaStar className="action-icon" />
                 </div>
@@ -384,7 +190,7 @@ function Dashboard() {
               <FaStar className="modal-title-icon" />
               Add Your Review
             </h3>
-            <button className="modal-close-premium" onClick={handleClose}>
+            <button className="modal-close-premium" onClick={handleClose} type="button">
               <FaTimes />
             </button>
           </div>
@@ -394,7 +200,7 @@ function Dashboard() {
               Share your experience with our community
             </p>
             
-            <form className="modal-form">
+            <form className="modal-form" onSubmit={(e) => e.preventDefault()}>
               <div className="form-group-premium">
                 <label className="form-label">Your Feedback</label>
                 <textarea
@@ -430,13 +236,14 @@ function Dashboard() {
           </div>
           
           <div className="modal-footer-premium">
-            <button className="btn-cancel" onClick={handleClose}>
+            <button className="btn-cancel" onClick={handleClose} type="button">
               Cancel
             </button>
             <button 
               className="btn-submit"
               onClick={addTestimonial}
               disabled={isLoading}
+              type="button"
             >
               {isLoading ? (
                 <span className="loader-small"></span>
@@ -451,9 +258,10 @@ function Dashboard() {
         </div>
       </div>
 
-      <ToastContainer
+      {/* ✅ Only ONE ToastContainer */}
+      {/* <ToastContainer
         position="top-right"
-        autoClose={1500}
+        autoClose={2000}
         hideProgressBar={false}
         newestOnTop
         closeOnClick
@@ -461,8 +269,8 @@ function Dashboard() {
         pauseOnFocusLoss
         draggable
         pauseOnHover
-        theme="dark"
-      />
+        theme="light"
+      /> */}
     </div>
   )
 }

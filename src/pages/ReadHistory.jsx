@@ -1,129 +1,6 @@
-// import React, { useEffect, useState } from 'react'
-// import { MdDelete } from "react-icons/md";
-// import { deleteBlogApi, deleteHistoryApi, readHistoryApi } from '../services/allApis';
-
-
-
-// function ReadHistory() {
-
-
-// const [historyDetails,setHistoryDetails]= useState([])
-
-// const [deleteStatus,setDeleteStatus]=useState(false)
-
-
-
-// const deleteHistory = async(id)=>{
-
-//   const result= await deleteHistoryApi(id)
-//   // console.log(result);
-
-//   if(result.status==200){
-//     setDeleteStatus(true)
-//   }
-  
-// }
-
-
-// const getHistory = async ()=>{
-
-// const token = JSON.parse(sessionStorage.getItem("token"))
-
-// if(token){
-
-//  const reqHeader = {
-
-//       "Content-Type": "application/json",
-//        "Authorization": `Bearer ${token}`
-
-//   }
-
-
-//   const result = await readHistoryApi(reqHeader)
-
-//   setHistoryDetails(result.data)
-  
-
-
-// }
-
-// }
-
-
-// useEffect(()=>{
-
-//   getHistory()
-//   setDeleteStatus(false)
-// },[deleteStatus])
-
-
-// // console.log(historyDetails);
-
-
-//   return (
-//     <>
-    
-//     <div style={{justifyContent:'center', alignItems:'center', textAlign:'center'}} >
-//       <h1 className='text-warning'>Read History</h1>
-
-
-// { historyDetails?.length>0 ? <table style={{marginLeft:'300px', marginTop:'50px'}} >
-
-// <thead className='bg-warning'>
-
-// <tr>
-//   <th style={{width:'90px'}}>#</th>
-//   <th style={{width:'280px'}}>Blog Title</th>
-//   <th style={{width:'150px'}}> Author</th>
-//   <th style={{width:'150px'}}> Read Time</th>
-//   <th style={{width:'190px'}}> Action</th>
-// </tr>
-
-// </thead>
-
-// { historyDetails?.map((item,index)=>(
-
-
-// <tbody key={item._id}>
-// <tr>
-//  <td>{index+1}</td>
-//  <td>{item.title}</td>
-//  <td>{item.authorname}</td>
-//  <td>{new Date(item.createdAt).toLocaleString()}</td>
-//  <td><button  onClick={()=>deleteHistory(item._id)} className='btn btn-danger'><MdDelete /></button></td>
-// </tr>
-
-// </tbody>
-
-
-// ))}
-
-
-// </table> :<p>Nothing to display</p>} 
-
-
-//     </div>
-    
-//     </>
-//   )
-// }
-
-// export default ReadHistory
-
-
-
-
-
-
-
-
-
-
-
-
 import React, { useEffect, useState } from 'react'
-import { MdDelete } from "react-icons/md"  // ✅ Correct import - from 'react-icons/md'
-import { FaHistory, FaTrash, FaBookOpen, FaUser, FaClock, FaArrowLeft } from 'react-icons/fa'
+import { MdDelete } from "react-icons/md"
+import { FaHistory, FaTrash, FaBookOpen, FaUser, FaClock, FaArrowLeft, FaSearch } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
 import { ToastContainer, toast } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
@@ -134,6 +11,8 @@ function ReadHistory() {
   const [historyDetails, setHistoryDetails] = useState([])
   const [deleteStatus, setDeleteStatus] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const [searchTerm, setSearchTerm] = useState("")
+  const [filteredHistory, setFilteredHistory] = useState([])
 
   const deleteHistory = async (id) => {
     setIsLoading(true)
@@ -141,11 +20,15 @@ function ReadHistory() {
       const result = await deleteHistoryApi(id)
       if (result.status === 200) {
         setDeleteStatus(true)
-        toast.success("History entry deleted successfully! 🗑️")
+        toast.success("History entry deleted successfully! 🗑️", {
+          autoClose: 2000
+        })
       }
     } catch (error) {
       console.error("Delete error:", error)
-      toast.error("Failed to delete history entry")
+      toast.error("Failed to delete history entry", {
+        autoClose: 2000
+      })
     } finally {
       setIsLoading(false)
     }
@@ -163,9 +46,12 @@ function ReadHistory() {
       try {
         const result = await readHistoryApi(reqHeader)
         setHistoryDetails(result.data)
+        setFilteredHistory(result.data)
       } catch (error) {
         console.error("Fetch error:", error)
-        toast.error("Failed to load history")
+        toast.error("Failed to load history", {
+          autoClose: 2000
+        })
       }
     }
   }
@@ -174,6 +60,18 @@ function ReadHistory() {
     getHistory()
     setDeleteStatus(false)
   }, [deleteStatus])
+
+  useEffect(() => {
+    if (searchTerm.trim() === "") {
+      setFilteredHistory(historyDetails)
+    } else {
+      const filtered = historyDetails.filter(item =>
+        item.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        item.authorname?.toLowerCase().includes(searchTerm.toLowerCase())
+      )
+      setFilteredHistory(filtered)
+    }
+  }, [searchTerm, historyDetails])
 
   // Format date
   const formatDate = (date) => {
@@ -191,13 +89,20 @@ function ReadHistory() {
     return name?.charAt(0)?.toUpperCase() || 'U'
   }
 
+  // Get random color for avatar
+  const getAvatarColor = (name) => {
+    const colors = ['#667eea', '#764ba2', '#f093fb', '#f5576c', '#4facfe', '#00f2fe', '#f6d365', '#fda085']
+    const index = name?.length % colors.length || 0
+    return colors[index]
+  }
+
   return (
     <div className="read-history-page">
       <div className="read-history-container">
         {/* Header Section */}
         <div className="read-history-header">
           <div className="read-history-header-content">
-            <Link to="/" className="back-btn">
+            <Link to="/dashboard" className="back-btn">
               <FaArrowLeft className="back-icon" />
               Back to Dashboard
             </Link>
@@ -220,11 +125,39 @@ function ReadHistory() {
               </div>
             </div>
           </div>
+
+          {/* Search Bar */}
+          <div className="read-history-search-wrapper">
+            <div className="read-history-search-container">
+              <FaSearch className="search-icon" />
+              <input
+                className="search-input"
+                type="text"
+                placeholder="Search by title or author..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+              {searchTerm && (
+                <button 
+                  className="search-clear"
+                  onClick={() => setSearchTerm("")}
+                  type="button"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+          </div>
         </div>
 
         {/* History Table */}
-        {historyDetails?.length > 0 ? (
+        {filteredHistory?.length > 0 ? (
           <div className="read-history-table-wrapper">
+            <div className="table-header-info">
+              <span className="results-count">
+                Showing {filteredHistory.length} of {historyDetails.length} entries
+              </span>
+            </div>
             <div className="read-history-table-scroll">
               <table className="read-history-table">
                 <thead>
@@ -237,7 +170,7 @@ function ReadHistory() {
                   </tr>
                 </thead>
                 <tbody>
-                  {historyDetails?.map((item, index) => (
+                  {filteredHistory?.map((item, index) => (
                     <tr key={item._id}>
                       <td className="col-id">
                         <span className="row-number">{index + 1}</span>
@@ -250,7 +183,10 @@ function ReadHistory() {
                       </td>
                       <td className="col-author">
                         <div className="author-cell">
-                          <div className="author-avatar">
+                          <div 
+                            className="author-avatar"
+                            style={{ background: getAvatarColor(item.authorname) }}
+                          >
                             {getInitials(item.authorname)}
                           </div>
                           <span>{item.authorname}</span>
@@ -268,8 +204,9 @@ function ReadHistory() {
                           onClick={() => deleteHistory(item._id)}
                           disabled={isLoading}
                           title="Delete history entry"
+                          type="button"
                         >
-                          <MdDelete className="delete-icon" />  {/* ✅ Now using MdDelete */}
+                          <MdDelete className="delete-icon" />
                         </button>
                       </td>
                     </tr>
@@ -281,21 +218,35 @@ function ReadHistory() {
         ) : (
           <div className="read-history-empty">
             <div className="read-history-empty-icon">📖</div>
-            <h3 className="read-history-empty-title">No Reading History</h3>
+            <h3 className="read-history-empty-title">
+              {searchTerm ? 'No Results Found' : 'No Reading History'}
+            </h3>
             <p className="read-history-empty-text">
-              You haven't read any blogs yet. Start exploring!
+              {searchTerm 
+                ? `No entries found for "${searchTerm}"` 
+                : "You haven't read any blogs yet. Start exploring!"}
             </p>
-            <Link to="/blog" className="read-history-empty-btn">
-              <FaBookOpen className="btn-icon" />
-              Explore Blogs
-            </Link>
+            {searchTerm ? (
+              <button 
+                className="read-history-empty-btn secondary"
+                onClick={() => setSearchTerm("")}
+                type="button"
+              >
+                Clear Search
+              </button>
+            ) : (
+              <Link to="/blog" className="read-history-empty-btn">
+                <FaBookOpen className="btn-icon" />
+                Explore Blogs
+              </Link>
+            )}
           </div>
         )}
       </div>
 
       <ToastContainer
         position="top-right"
-        autoClose={1500}
+        autoClose={2000}
         hideProgressBar={false}
         newestOnTop
         closeOnClick
@@ -303,7 +254,7 @@ function ReadHistory() {
         pauseOnFocusLoss
         draggable
         pauseOnHover
-        theme="dark"
+        theme="light"
       />
     </div>
   )

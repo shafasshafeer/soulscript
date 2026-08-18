@@ -1,42 +1,5 @@
-// import React from 'react'
-// import TestimonialCard from '../components/TestimonialCard'
-
-// function TestimonialPage() {
-//   return (
-//     <>
-    
-//     <h1 className='fw-bolder ms-5 text-warning'>What People Say</h1>
-//     <p className='ms-5'>writers and Readers Love SoulScript  for its simplicity, creativity and freedom of expression</p>
-//     <div >
-//        <p className='ms-5 text-warning'> Real Stories , Real Voices</p>
-//     </div>
-
-// <div>
-//     <div className="row">
-
-//       <div className="col-md-3"><TestimonialCard/></div>
-//       <div className="col-md-3"><TestimonialCard/></div>
-//       <div className="col-md-3"><TestimonialCard/></div>
-//       <div className="col-md-3"><TestimonialCard/></div>
-//     </div>
-// </div>    </>
-//   )
-// }
-
-// export default TestimonialPage
-
-
-
-
-
-
-
-
-
-
-
 import React, { useEffect, useState } from 'react'
-import { FaStar, FaQuoteLeft, FaUsers, FaComment, FaArrowLeft } from 'react-icons/fa'
+import { FaStar, FaQuoteLeft, FaUsers, FaComment, FaArrowLeft, FaHeart } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
 import { ToastContainer, toast } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
@@ -55,7 +18,9 @@ function TestimonialPage() {
       setTestimonials(result.data)
     } catch (error) {
       console.error("Error fetching testimonials:", error)
-      toast.error("Failed to load testimonials")
+      toast.error("Failed to load testimonials", {
+        autoClose: 2000
+      })
     } finally {
       setIsLoading(false)
     }
@@ -71,13 +36,26 @@ function TestimonialPage() {
     ? (testimonials.reduce((acc, curr) => acc + (curr.rating || 0), 0) / totalTestimonials).toFixed(1)
     : 0
 
+  // Get rating distribution
+  const getRatingDistribution = () => {
+    const distribution = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 }
+    testimonials.forEach(item => {
+      if (item.rating && distribution[item.rating] !== undefined) {
+        distribution[item.rating]++
+      }
+    })
+    return distribution
+  }
+
+  const ratingDistribution = getRatingDistribution()
+
   return (
     <div className="testimonial-page">
       <div className="testimonial-container">
         {/* Header Section */}
         <div className="testimonial-header">
           <div className="testimonial-header-content">
-            <Link to="/" className="back-btn">
+            <Link to="/dashboard" className="back-btn">
               <FaArrowLeft className="back-icon" />
               Back to Dashboard
             </Link>
@@ -101,7 +79,7 @@ function TestimonialPage() {
             {/* Stats Section */}
             <div className="testimonial-stats">
               <div className="testimonial-stat">
-                <FaUsers className="stat-icon" />
+                <FaUsers className="stat-icon users-icon" />
                 <div>
                   <span className="stat-number">{totalTestimonials}</span>
                   <span className="stat-label">Testimonials</span>
@@ -115,15 +93,43 @@ function TestimonialPage() {
                 </div>
               </div>
               <div className="testimonial-stat">
-                <FaComment className="stat-icon" />
+                <FaHeart className="stat-icon heart-icon" />
                 <div>
-                  <span className="stat-number">100%</span>
+                  <span className="stat-number">{totalTestimonials > 0 ? '100%' : '0%'}</span>
                   <span className="stat-label">Satisfaction</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Rating Distribution */}
+        {totalTestimonials > 0 && (
+          <div className="rating-distribution-wrapper">
+            <div className="rating-distribution">
+              <h4 className="distribution-title">Rating Distribution</h4>
+              {[5, 4, 3, 2, 1].map(rating => {
+                const count = ratingDistribution[rating] || 0
+                const percentage = totalTestimonials > 0 ? (count / totalTestimonials) * 100 : 0
+                return (
+                  <div className="distribution-row" key={rating}>
+                    <span className="distribution-label">
+                      {rating} <FaStar className="dist-star" />
+                    </span>
+                    <div className="distribution-bar-wrapper">
+                      <div 
+                        className="distribution-bar"
+                        style={{ width: `${percentage}%` }}
+                      >
+                        <span className="distribution-count">{count}</span>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Testimonials Grid */}
         {isLoading ? (
@@ -159,7 +165,7 @@ function TestimonialPage() {
 
       <ToastContainer
         position="top-right"
-        autoClose={1500}
+        autoClose={2000}
         hideProgressBar={false}
         newestOnTop
         closeOnClick
@@ -167,7 +173,7 @@ function TestimonialPage() {
         pauseOnFocusLoss
         draggable
         pauseOnHover
-        theme="dark"
+        theme="light"
       />
     </div>
   )

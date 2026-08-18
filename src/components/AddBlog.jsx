@@ -1,19 +1,7 @@
-// 
-
-
-
-
-
-
-
-
-
-
-
 import React, { useContext, useEffect, useRef, useState } from 'react'
-import { FaPlus, FaTimes, FaImage, FaHeading, FaUser, FaTag, FaFileAlt, FaUpload, FaCamera } from 'react-icons/fa'
+import { FaPlus, FaImage, FaHeading, FaUser, FaTag, FaFileAlt, FaUpload, FaCamera, FaTimes } from 'react-icons/fa'
 import { Modal, Button } from 'react-bootstrap'
-import { ToastContainer, toast } from 'react-toastify'
+import { toast } from 'react-toastify'  // ✅ Only import toast, NOT ToastContainer
 import 'react-toastify/dist/ReactToastify.css'
 import { AddBlogApi } from '../services/allApis'
 import { addContext } from '../context/ContextShare'
@@ -24,6 +12,7 @@ function AddBlog() {
   const [show, setShow] = useState(false)
   const [imgUrl, setImgUrl] = useState("")
   const [isLoading, setIsLoading] = useState(false)
+  const [imageError, setImageError] = useState(false)
   
   const [blogDetails, setBlogDetails] = useState({
     title: "",
@@ -35,11 +24,20 @@ function AddBlog() {
 
   const { setAddResponse } = useContext(addContext)
 
+  // Handle show modal
+  const handleShow = () => {
+    console.log('🟢 Opening modal...')
+    setShow(true)
+  }
+
+  // Handle close modal
   const handleClose = () => {
+    console.log('🔴 Closing modal...')
     setShow(false)
     resetForm()
   }
 
+  // Reset form
   const resetForm = () => {
     setBlogDetails({
       title: "",
@@ -49,84 +47,205 @@ function AddBlog() {
       blogImage: ""
     })
     setImgUrl("")
+    setImageError(false)
     if (fileInput.current) {
       fileInput.current.value = ""
     }
   }
 
+  // Handle image selection
+  const handleImage = (e) => {
+    const file = e.target.files[0]
+    console.log('📁 Selected file:', file)
+    
+    if (file) {
+      // Check file size (max 5MB)
+      if (file.size > 5 * 1024 * 1024) {
+        toast.error("Image is too large. Please select an image under 5MB.", {
+          autoClose: 3000
+        })
+        if (fileInput.current) {
+          fileInput.current.value = ""
+        }
+        return
+      }
+
+      // Check file type
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/jpg']
+      if (!allowedTypes.includes(file.type)) {
+        toast.error("Invalid file type. Please upload JPG, PNG, GIF, or WEBP.", {
+          autoClose: 3000
+        })
+        if (fileInput.current) {
+          fileInput.current.value = ""
+        }
+        return
+      }
+
+      setBlogDetails({ ...blogDetails, blogImage: file })
+      setImageError(false)
+    }
+  }
+
+  // Generate fallback image
+  const generateFallbackImage = (text = 'No Image') => {
+    const encodedText = encodeURIComponent(text || 'No Image')
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+        <defs>
+          <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#f5f7fa;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#c3cfe2;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#bgGrad)" />
+        <text x="200" y="150" font-family="Arial" font-size="48" text-anchor="middle" fill="#667eea">📝</text>
+        <text x="200" y="190" font-family="Arial" font-size="16" text-anchor="middle" fill="#636e72">${encodedText}</text>
+      </svg>
+    `)}`
+  }
+
+  // Get image source
+  const getImageSrc = () => {
+    if (imgUrl) return imgUrl
+    if (imageError || !blogDetails.blogImage) {
+      return generateFallbackImage(blogDetails.title || 'Upload Image')
+    }
+    return imgUrl || generateFallbackImage(blogDetails.title || 'Upload Image')
+  }
+
+  // Handle add blog
   const handleAddBlog = async () => {
     const { title, authorname, category, content, blogImage } = blogDetails
 
+    // Validate all fields
     if (!title || !authorname || !category || !content || !blogImage) {
-      toast.warning("Please fill all the fields")
+      toast.warning("Please fill all the fields and select an image.", {
+        autoClose: 3000
+      })
       return
     }
 
     setIsLoading(true)
 
-    const reqBody = new FormData()
-    reqBody.append("title", title)
-    reqBody.append("authorname", authorname)
-    reqBody.append("category", category)
-    reqBody.append("content", content)
-    reqBody.append("blogImage", blogImage)
+    try {
+      // Create FormData
+      const reqBody = new FormData()
+      reqBody.append("title", title.trim())
+      reqBody.append("authorname", authorname.trim())
+      reqBody.append("category", category.trim())
+      reqBody.append("content", content.trim())
+      reqBody.append("blogImage", blogImage)
 
-    const token = JSON.parse(sessionStorage.getItem("token"))
+      // Log FormData contents (for debugging)
+      console.log('📦 FormData contents:')
+      for (let pair of reqBody.entries()) {
+        console.log(pair[0] + ': ' + (pair[1] instanceof File ? pair[1].name : pair[1]))
+      }
 
-    if (token) {
+      // Get token
+      const token = JSON.parse(sessionStorage.getItem("token"))
+      console.log('🔑 Token:', token ? 'Present' : 'Missing')
+
+      if (!token) {
+        toast.warning("Please login to add a blog.", {
+          autoClose: 3000
+        })
+        setIsLoading(false)
+        return
+      }
+
+      // Headers - ONLY Authorization, NO Content-Type
       const reqHeader = {
-        "Content-Type": "multipart/form-data",
         "Authorization": `Bearer ${token}`
       }
 
-      try {
-        const result = await AddBlogApi(reqBody, reqHeader)
+      console.log('📤 Sending request to server...')
+      const result = await AddBlogApi(reqBody, reqHeader)
+      
+      console.log('📥 Response:', result)
+
+      // Handle success
+      if (result.success && (result.status === 200 || result.status === 201)) {
+        toast.success("Blog added successfully! 🎉", {
+          autoClose: 2000,
+          onClose: () => {
+            setAddResponse(result.data)
+            handleClose()
+          }
+        })
+      } else {
+        // Handle specific error status codes
+        let errorMsg = "Something went wrong. Please try again."
         
-        if (result.status === 200) {
-          toast.success("Blog added successfully! 🎉")
-          setAddResponse(result.data)
-          handleClose()
-        } else {
-          toast.error("Something went wrong. Please try again.")
+        if (result.status === 400) {
+          errorMsg = "Bad request. Please check all fields."
+        } else if (result.status === 401) {
+          errorMsg = "Session expired. Please login again."
+        } else if (result.status === 403) {
+          errorMsg = "You don't have permission to add a blog."
+        } else if (result.status === 406) {
+          errorMsg = "Server rejected the content type. Please try a different image format."
+        } else if (result.status === 413) {
+          errorMsg = "Image file is too large. Please use a smaller image (max 5MB)."
+        } else if (result.status === 500) {
+          errorMsg = "Server error. Please try again later."
+        } else if (result.status === 503) {
+          errorMsg = "Server is not responding. Please check your connection."
         }
-      } catch (error) {
-        toast.error("Network error. Please try again.")
-      } finally {
-        setIsLoading(false)
+
+        // Use server error message if available
+        if (result.data?.message) {
+          errorMsg = result.data.message
+        } else if (result.error) {
+          errorMsg = result.error
+        }
+
+        toast.error(errorMsg, {
+          autoClose: 5000
+        })
       }
-    } else {
-      toast.warning("Please login to add a blog.")
+    } catch (error) {
+      console.error('🚨 AddBlog exception:', error)
+      toast.error("Network error. Please check your connection and try again.", {
+        autoClose: 5000
+      })
+    } finally {
       setIsLoading(false)
     }
   }
 
-  const handleShow = () => {
-    setShow(true)
-  }
-
-  const handleImage = (e) => {
-    const file = e.target.files[0]
-    if (file) {
-      setBlogDetails({ ...blogDetails, blogImage: file })
-    }
-  }
-
+  // Preview image
   useEffect(() => {
     if (blogDetails.blogImage) {
-      const url = URL.createObjectURL(blogDetails.blogImage)
-      setImgUrl(url)
+      try {
+        const url = URL.createObjectURL(blogDetails.blogImage)
+        setImgUrl(url)
+        // Clean up URL when component unmounts or image changes
+        return () => {
+          if (url) URL.revokeObjectURL(url)
+        }
+      } catch (error) {
+        console.error('Error creating preview:', error)
+        setImageError(true)
+      }
     }
   }, [blogDetails.blogImage])
 
   return (
     <>
       {/* Add Blog Button */}
-      <button className="add-blog-btn" onClick={handleShow} type="button">
+      <button 
+        className="add-blog-btn" 
+        onClick={handleShow} 
+        type="button"
+        aria-label="Add new blog"
+      >
         <FaPlus className="btn-icon" />
         <span>Add Blog</span>
       </button>
 
-      {/* React Bootstrap Modal */}
+      {/* Modal */}
       <Modal 
         show={show} 
         onHide={handleClose} 
@@ -134,12 +253,16 @@ function AddBlog() {
         centered
         className="add-blog-modal"
         backdrop="static"
+        keyboard={false}
       >
-        <Modal.Header closeButton className="modal-header-custom">
+        <Modal.Header className="modal-header-custom">
           <Modal.Title className="modal-title-custom">
             <FaUpload className="modal-title-icon" />
             Create New Blog
           </Modal.Title>
+          <button className="modal-close-btn" onClick={handleClose} type="button">
+            <FaTimes />
+          </button>
         </Modal.Header>
 
         <Modal.Body className="modal-body-custom">
@@ -148,19 +271,12 @@ function AddBlog() {
             <div className="image-upload-section">
               <label htmlFor="blogImage" className="image-upload-label">
                 <div className="image-preview-wrapper">
-                  {imgUrl ? (
-                    <img 
-                      className="image-preview" 
-                      src={imgUrl} 
-                      alt="Blog cover" 
-                    />
-                  ) : (
-                    <div className="image-placeholder">
-                      <FaImage className="placeholder-icon" />
-                      <span>Upload Cover Image</span>
-                      <span className="placeholder-sub">Click to browse</span>
-                    </div>
-                  )}
+                  <img 
+                    className="image-preview" 
+                    src={getImageSrc()} 
+                    alt="Blog cover" 
+                    onError={() => setImageError(true)}
+                  />
                   <div className="image-upload-overlay">
                     <FaCamera className="overlay-icon" />
                     <span>Change Image</span>
@@ -175,6 +291,9 @@ function AddBlog() {
                   accept="image/*"
                 />
               </label>
+              <p className="image-hint">
+                {imgUrl ? '✅ Image selected' : '📷 Click to upload image'}
+              </p>
             </div>
 
             {/* Form Fields */}
@@ -190,6 +309,7 @@ function AddBlog() {
                     type="text" 
                     onChange={(e) => setBlogDetails({ ...blogDetails, title: e.target.value })} 
                     value={blogDetails.title} 
+                    maxLength="100"
                   />
                 </div>
 
@@ -237,7 +357,12 @@ function AddBlog() {
         </Modal.Body>
 
         <Modal.Footer className="modal-footer-custom">
-          <Button variant="secondary" className="btn-cancel-modal" onClick={handleClose}>
+          <Button 
+            variant="secondary" 
+            className="btn-cancel-modal" 
+            onClick={handleClose}
+            disabled={isLoading}
+          >
             Cancel
           </Button>
           <Button 
@@ -247,7 +372,10 @@ function AddBlog() {
             disabled={isLoading}
           >
             {isLoading ? (
-              <span className="loader-small"></span>
+              <>
+                <span className="loader-small"></span>
+                <span>Publishing...</span>
+              </>
             ) : (
               <>
                 <FaUpload className="btn-icon" />
@@ -258,18 +386,7 @@ function AddBlog() {
         </Modal.Footer>
       </Modal>
 
-      <ToastContainer
-        position="top-right"
-        autoClose={1500}
-        hideProgressBar={false}
-        newestOnTop
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="dark"
-      />
+      {/* ❌ REMOVED ToastContainer from here */}
     </>
   )
 }

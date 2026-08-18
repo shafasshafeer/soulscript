@@ -1,222 +1,7 @@
-// import React, { useContext, useEffect, useState } from 'react'
-// import Button from 'react-bootstrap/Button';
-// import Modal from 'react-bootstrap/Modal';
-// import { FaEdit } from "react-icons/fa";
-// import { serverUrl } from '../services/ServerUrl';
-// import { toast } from 'react-toastify';
-// import { updateBlogApi } from '../services/allApis';
-// import { editContext } from '../context/ContextShare';
-
-// function EditBlog({ blog }) {
-
-
-
-//   const [blogData, setBlogData] = useState({
-//     title: blog?.title,
-//     authorname: blog?.authorname,
-//     category: blog?.category,
-//     content: blog?.content,
-//     blogImage: ""
-//   })
-
-//   const [show, setShow] = useState(false);
-
-//   const handleClose = () => setShow(false);
-//   const handleShow = () => setShow(true);
-
-//    const {setEditResponse} = useContext(editContext)
-
-
-//   const [preview, setPreview] = useState({
-    
-//   })
-//   // const [editStatus,setEditStatus]=useState(false)
-
-
-//   // console.log(blog);
-
-
-//   const handleClose1 = () => {
-//     setBlogData({
-//       title: blog?.title,
-//       authorname: blog?.authorname,
-//       category: blog?.category,
-//       content: blog?.content,
-//       blogImage: ""
-//     })
-
-//     setPreview("")
-
-//   }
-
-
-
-
-
-
-
-//   const EditBlog = async () => {
-
-//     const { title, authorname, category, content, blogImage } = blogData
-
-//     if (!title || !authorname || !category || !content || !blogImage) {
-//       toast.warning("please fill all the fields")
-//     }
-//     else {
-//       const reqBody = new FormData()
-//       reqBody.append("title", title)
-//       reqBody.append("authorname", authorname)
-//       reqBody.append("category", category)
-//       reqBody.append("content", content)
-
-//       { preview ? reqBody.append("blogImage", blogData.blogImage) : reqBody.append("blogImage", blog.blogImage) }
-
-
-//       const token = JSON.parse(sessionStorage.getItem("token"))
-
-//       if (token) {
-//         const reqHeader = {
-//           "Content-Type": "multipart/form-data",
-//           "Authorization": `Bearer ${token}`
-//         }
-
-//         try {
-          
-//           const result = await updateBlogApi(blog._id, reqBody, reqHeader)
-//           // console.log(result);
-
-
-//           if(result.status==200){
-//             toast.success("Blog Updated successfully")
-                   
-//               setEditResponse(result.data)
-
-//           }
-//           else{
-//             toast.warning("something wrong")
-//           }
-
-//         } catch (error) {
-//           // console.log(error);
-
-//         }
-
-//         handleClose()
-
-
-
-//       }
-
-
-
-
-//     }
-//   }
-
-
-
-//   useEffect(() => {
-//     if (blogData.blogImage) {
-
-//       const url = URL.createObjectURL(blogData.blogImage)
-
-//       setPreview(url)
-//     }
-//           // setEditStatus(false)
-
-//   }, [blogData.blogImage])
-
-//   return (
-//     <>
-
-
-
-
-//       {/* <button className='btn btn-warning' onClick={handleShow}> edit Blog</button> */}
-//       <   FaEdit onClick={handleShow} />
-
-
-
-
-
-//       <Modal size='lg' show={show} onHide={handleClose}>
-//         <Modal.Header closeButton>
-//           <Modal.Title className='fw-bolder text-warning'>Soul Script</Modal.Title>
-//         </Modal.Header>
-//         <Modal.Body>
-
-
-//           <div style={{ display: "flex" }}>
-
-//             <div>
-//               <label htmlFor='prjimg'>
-//                 <img style={{ width: '400px' }} src={preview ? preview : `${serverUrl}/uploads/${blog.blogImage}`} alt="" />
-//               </label>
-
-//               <input type="file" style={{ display: "none" }} id='prjimg' onChange={(e) => setBlogData({ ...blogData, blogImage: e.target.files[0] })} />
-//             </div>
-
-//             <div>
-//               <form >
-
-//                 <input style={{ color: "orange", marginTop: "60px", width: "300px" }} className='form-control ms-5  ' placeholder='title' type="text" value={blogData.title} onChange={(e) => setBlogData({ ...blogData, title: e.target.value })} />
-
-//                 <input style={{ color: "orange", marginTop: "20px", width: "300px" }} className='form-control ms-5  ' placeholder='Author Name' type="text" value={blogData.authorname} onChange={(e) => setBlogData({ ...blogData, authorname: e.target.value })} />
-
-
-//                 <input style={{ color: "orange", marginTop: "20px", width: "300px" }} className='form-control ms-5 ' placeholder='Category' type="text" value={blogData.category} onChange={(e) => setBlogData({ ...blogData, category: e.target.value })} />
-
-
-//                 <textarea style={{ color: "orange", marginTop: "20px", width: "300px" }} className='form-control ms-5 ' placeholder='Content' type="text" value={blogData.content} onChange={(e) => setBlogData({ ...blogData, content: e.target.value })} />
-
-
-
-
-//               </form>
-
-//             </div>
-//           </div>
-
-
-
-
-//         </Modal.Body>
-//         <Modal.Footer>
-//           <Button variant="secondary" onClick={handleClose1}>
-//             Close
-//           </Button>
-//           <Button variant="primary" onClick={EditBlog}>
-//             Save
-//           </Button>
-//         </Modal.Footer>
-//       </Modal>
-
-
-
-
-
-
-
-
-//     </>
-//   )
-// }
-
-// export default EditBlog
-
-
-
-
-
-
-
-
-
-
 import React, { useContext, useEffect, useState } from 'react'
 import { FaEdit, FaTimes, FaHeading, FaUser, FaTag, FaFileAlt, FaSave, FaCamera, FaImage } from 'react-icons/fa'
 import { Modal, Button } from 'react-bootstrap'
-import { ToastContainer, toast } from 'react-toastify'
+import { toast } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import { serverUrl } from '../services/ServerUrl'
 import { updateBlogApi } from '../services/allApis'
@@ -238,11 +23,13 @@ function EditBlog({ blog }) {
   const { setEditResponse } = useContext(editContext)
 
   const handleClose = () => {
+    console.log('🔴 Closing edit modal...')
     setShow(false)
     resetForm()
   }
 
   const handleShow = () => {
+    console.log('🟢 Opening edit modal...')
     setShow(true)
   }
 
@@ -260,65 +47,119 @@ function EditBlog({ blog }) {
   const handleUpdateBlog = async () => {
     const { title, authorname, category, content, blogImage } = blogData
 
+    console.log('📝 Updating blog:', { title, authorname, category, content })
+
+    // Validate
     if (!title || !authorname || !category || !content) {
-      toast.warning("Please fill all the fields")
+      toast.warning("Please fill all the fields", {
+        autoClose: 2000
+      })
       return
     }
 
     setIsLoading(true)
 
-    const reqBody = new FormData()
-    reqBody.append("title", title)
-    reqBody.append("authorname", authorname)
-    reqBody.append("category", category)
-    reqBody.append("content", content)
+    try {
+      const reqBody = new FormData()
+      reqBody.append("title", title)
+      reqBody.append("authorname", authorname)
+      reqBody.append("category", category)
+      reqBody.append("content", content)
 
-    if (preview) {
-      reqBody.append("blogImage", blogImage)
-    } else {
-      reqBody.append("blogImage", blog.blogImage)
-    }
+      if (preview && blogImage) {
+        reqBody.append("blogImage", blogImage)
+      } else {
+        reqBody.append("blogImage", blog.blogImage)
+      }
 
-    const token = JSON.parse(sessionStorage.getItem("token"))
+      const token = JSON.parse(sessionStorage.getItem("token"))
+      console.log('🔑 Token:', token ? 'Present' : 'Missing')
 
-    if (token) {
+      if (!token) {
+        toast.warning("Please login to update blog.", {
+          autoClose: 2000
+        })
+        setIsLoading(false)
+        return
+      }
+
       const reqHeader = {
-        "Content-Type": "multipart/form-data",
         "Authorization": `Bearer ${token}`
       }
 
-      try {
-        const result = await updateBlogApi(blog._id, reqBody, reqHeader)
+      console.log('📤 Sending update request...')
+      const result = await updateBlogApi(blog._id, reqBody, reqHeader)
+      console.log('📥 Update response:', result)
 
-        if (result.status === 200) {
-          toast.success("Blog updated successfully! 🎉")
-          setEditResponse(result.data)
+      if (result.status === 200 || result.status === 201) {
+        // ✅ Update context
+        setEditResponse(result.data)
+        
+        // ✅ Show success toast with autoClose
+        toast.success("Blog updated successfully! 🎉", {
+          autoClose: 1500, // 1.5 seconds
+        })
+        
+        // ✅ Close modal after toast disappears
+        setTimeout(() => {
           handleClose()
-        } else {
-          toast.error("Something went wrong. Please try again.")
-        }
-      } catch (error) {
-        toast.error("Network error. Please try again.")
-      } finally {
+        }, 1600) // Slightly longer than toast autoClose
+        
+      } else {
+        const errorMsg = result.data?.message || result.error || "Something went wrong. Please try again."
+        toast.error(errorMsg, {
+          autoClose: 3000
+        })
         setIsLoading(false)
       }
-    } else {
-      toast.warning("Please login to update blog.")
+    } catch (error) {
+      console.error('🚨 Update error:', error)
+      toast.error("Network error. Please try again.", {
+        autoClose: 3000
+      })
+      setIsLoading(false)
+    } finally {
+      // ✅ Only set loading to false if not already done
       setIsLoading(false)
     }
   }
 
   const handleImage = (e) => {
     const file = e.target.files[0]
+    console.log('📁 Selected file for edit:', file)
     if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        toast.error("Image is too large. Please select an image under 5MB.", {
+          autoClose: 3000
+        })
+        e.target.value = ""
+        return
+      }
+
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/jpg']
+      if (!allowedTypes.includes(file.type)) {
+        toast.error("Invalid file type. Please upload JPG, PNG, GIF, or WEBP.", {
+          autoClose: 3000
+        })
+        e.target.value = ""
+        return
+      }
+
       setBlogData({ ...blogData, blogImage: file })
     }
   }
 
   useEffect(() => {
     if (blogData.blogImage) {
-      const url = URL.createObjectURL(blogData.blogImage)
-      setPreview(url)
+      try {
+        const url = URL.createObjectURL(blogData.blogImage)
+        setPreview(url)
+        return () => {
+          if (url) URL.revokeObjectURL(url)
+        }
+      } catch (error) {
+        console.error('Error creating preview:', error)
+      }
     }
   }, [blogData.blogImage])
 
@@ -328,11 +169,29 @@ function EditBlog({ blog }) {
     return null
   }
 
+  const generateFallbackImage = (text = 'No Image') => {
+    const encodedText = encodeURIComponent(text || 'No Image')
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+        <defs>
+          <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#f5f7fa;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#c3cfe2;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#bgGrad)" />
+        <text x="200" y="150" font-family="Arial" font-size="48" text-anchor="middle" fill="#667eea">📝</text>
+        <text x="200" y="190" font-family="Arial" font-size="16" text-anchor="middle" fill="#636e72">${encodedText}</text>
+      </svg>
+    `)}`
+  }
+
   return (
     <>
       {/* Edit Button */}
       <button className="edit-trigger-btn" onClick={handleShow} type="button">
         <FaEdit className="edit-icon" />
+        <span className="edit-tooltip">Edit Blog</span>
       </button>
 
       {/* React Bootstrap Modal */}
@@ -362,6 +221,9 @@ function EditBlog({ blog }) {
                       className="image-preview" 
                       src={getImageSrc()} 
                       alt="Blog cover" 
+                      onError={(e) => {
+                        e.target.src = generateFallbackImage(blog?.title || 'Blog')
+                      }}
                     />
                   ) : (
                     <div className="image-placeholder">
@@ -384,7 +246,7 @@ function EditBlog({ blog }) {
                 />
               </label>
               <p className="image-hint">
-                {preview ? 'New image selected' : 'Current image shown'}
+                {preview ? '✨ New image selected' : '📷 Current image shown'}
               </p>
             </div>
 
@@ -448,7 +310,12 @@ function EditBlog({ blog }) {
         </Modal.Body>
 
         <Modal.Footer className="modal-footer-custom">
-          <Button variant="secondary" className="btn-cancel-modal" onClick={handleClose}>
+          <Button 
+            variant="secondary" 
+            className="btn-cancel-modal" 
+            onClick={handleClose}
+            disabled={isLoading}
+          >
             Cancel
           </Button>
           <Button 
@@ -458,7 +325,10 @@ function EditBlog({ blog }) {
             disabled={isLoading}
           >
             {isLoading ? (
-              <span className="loader-small"></span>
+              <>
+                <span className="loader-small"></span>
+                <span>Updating...</span>
+              </>
             ) : (
               <>
                 <FaSave className="btn-icon" />
@@ -468,19 +338,6 @@ function EditBlog({ blog }) {
           </Button>
         </Modal.Footer>
       </Modal>
-
-      <ToastContainer
-        position="top-right"
-        autoClose={1500}
-        hideProgressBar={false}
-        newestOnTop
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="dark"
-      />
     </>
   )
 }

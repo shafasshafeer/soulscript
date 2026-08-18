@@ -1,79 +1,54 @@
-/* TestimonialCard.css - Premium Styles */
-
-/* ==================== CARD WRAPPER ==================== */
+/* Testimonial Card Wrapper */
 .testimonial-card-wrapper {
-  padding: 0.75rem;
-  height: 100%;
-  animation: fadeInUp 0.6s ease forwards;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 15px;
+  transition: all 0.3s ease;
 }
 
+.testimonial-card-wrapper:hover {
+  transform: translateY(-5px);
+}
+
+/* Main Card */
 .testimonial-card {
-  position: relative;
-  background: linear-gradient(145deg, #1a0a0a, #2d0a0a);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 20px;
-  padding: 2rem 1.5rem 1.5rem;
+  padding: 25px 25px 20px;
+  position: relative;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
   height: 100%;
-  min-height: 280px;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(10px);
-  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
-.testimonial-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.03), rgba(251, 146, 60, 0.03));
-  pointer-events: none;
-  border-radius: 20px;
-  transition: all 0.4s ease;
-}
-
 .testimonial-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-  border-color: rgba(245, 158, 11, 0.2);
+  box-shadow: 0 12px 40px rgba(102, 126, 234, 0.12);
+  border-color: rgba(102, 126, 234, 0.15);
 }
 
-.testimonial-card:hover::before {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.06), rgba(251, 146, 60, 0.06));
-}
-
-/* ==================== QUOTE ICON ==================== */
+/* Quote Icon */
 .quote-icon {
   position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
+  top: 15px;
+  right: 20px;
   opacity: 0.1;
-  z-index: 1;
-  transition: all 0.4s ease;
-}
-
-.testimonial-card:hover .quote-icon {
-  opacity: 0.15;
-  transform: scale(1.05);
 }
 
 .quote-left {
   font-size: 3rem;
-  color: #f59e0b;
+  color: #667eea;
 }
 
-/* ==================== PROFILE SECTION ==================== */
+/* Profile Section */
 .profile-section {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-  position: relative;
-  z-index: 2;
+  gap: 18px;
+  margin-bottom: 18px;
 }
 
 .profile-image-wrapper {
@@ -82,38 +57,37 @@
 }
 
 .profile-image {
-  width: 80px;
-  height: 80px;
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid rgba(245, 158, 11, 0.3);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  border: 3px solid #e0e5ec;
   transition: all 0.3s ease;
-  background: #2d0a0a;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
 }
 
 .testimonial-card:hover .profile-image {
-  border-color: #f59e0b;
-  transform: scale(1.05);
+  border-color: #667eea;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
 }
 
 .profile-status {
   position: absolute;
   bottom: 0;
   right: 0;
-  background: #22c55e;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
   border-radius: 50%;
-  padding: 3px;
-  border: 2px solid #1a0a0a;
+  width: 24px;
+  height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(34, 197, 94, 0.3);
+  border: 2px solid white;
 }
 
 .status-icon {
-  font-size: 0.65rem;
   color: white;
+  font-size: 0.7rem;
 }
 
 .profile-info {
@@ -124,55 +98,57 @@
 .profile-name {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 0.3rem 0;
-  line-height: 1.2;
+  color: #2d3436;
+  margin: 0 0 4px;
+  transition: color 0.3s ease;
+}
+
+.testimonial-card:hover .profile-name {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .profile-badge {
-  margin-bottom: 0.3rem;
+  margin-bottom: 3px;
 }
 
 .badge-verified {
-  display: inline-block;
-  font-size: 0.65rem;
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+  color: #0369a1;
+  padding: 2px 12px;
+  border-radius: 12px;
+  font-size: 0.7rem;
   font-weight: 600;
-  color: #f59e0b;
-  background: rgba(245, 158, 11, 0.1);
-  padding: 0.15rem 0.75rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(245, 158, 11, 0.15);
-  letter-spacing: 0.3px;
-  text-transform: uppercase;
+  display: inline-block;
 }
 
 .profile-date {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  color: #6b7280;
-  font-size: 0.7rem;
+  gap: 5px;
+  color: #636e72;
+  font-size: 0.75rem;
 }
 
 .date-icon {
-  font-size: 0.6rem;
-  color: #f59e0b;
+  font-size: 0.7rem;
+  color: #667eea;
 }
 
-/* ==================== RATING SECTION ==================== */
+/* Rating Section */
 .rating-section {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-  padding: 0.5rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  gap: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
 }
 
 .stars-container {
   display: flex;
-  gap: 0.25rem;
+  gap: 2px;
 }
 
 .star {
@@ -185,7 +161,8 @@
 }
 
 .star-empty {
-  color: #374151;
+  color: #e0e5ec;
+  fill: #e0e5ec;
 }
 
 .testimonial-card:hover .star-filled {
@@ -193,256 +170,251 @@
 }
 
 @keyframes starPulse {
-  0% { transform: scale(1); }
+  0%, 100% { transform: scale(1); }
   50% { transform: scale(1.2); }
-  100% { transform: scale(1); }
 }
 
 .rating-badge {
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  font-size: 0.65rem;
-  font-weight: 700;
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: white;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
 }
 
 .testimonial-card:hover .rating-badge {
   transform: scale(1.05);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
 
-/* ==================== FEEDBACK SECTION ==================== */
+/* Feedback Section */
 .feedback-section {
-  margin-top: 0.5rem;
-  margin-bottom: 1rem;
-  position: relative;
-  z-index: 2;
   flex: 1;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #f1f3f5 100%);
+  border-radius: 12px;
+  padding: 16px;
+  border-left: 3px solid #667eea;
 }
 
 .feedback-text {
-  color: #d1d5db;
   font-size: 0.95rem;
   line-height: 1.7;
+  color: #2d3436;
   margin: 0;
-  font-style: italic;
-  padding: 0 0.5rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.feedback-text:hover {
-  -webkit-line-clamp: unset;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
 }
 
 .quote-inline {
-  font-size: 0.8rem;
-  color: #f59e0b;
+  color: #667eea;
+  font-size: 0.9rem;
   opacity: 0.5;
-  margin-right: 0.3rem;
+  margin-top: 2px;
+  flex-shrink: 0;
 }
 
 .quote-end {
-  margin-left: 0.3rem;
+  margin-top: auto;
+  align-self: flex-end;
 }
 
-/* ==================== CARD FOOTER ==================== */
+/* Card Footer */
 .card-footer {
   margin-top: auto;
-  padding-top: 0.75rem;
 }
 
 .footer-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.2), transparent);
-  margin-bottom: 0.75rem;
+  background: linear-gradient(90deg, transparent, #e0e5ec, transparent);
+  margin-bottom: 12px;
 }
 
 .footer-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .footer-label {
-  font-size: 0.7rem;
-  color: #6b7280;
+  font-size: 0.8rem;
+  color: #636e72;
   font-weight: 500;
 }
 
 .footer-verified {
   display: flex;
   align-items: center;
-  gap: 0.3rem;
-  font-size: 0.65rem;
+  gap: 5px;
+  font-size: 0.75rem;
   color: #22c55e;
   font-weight: 600;
 }
 
 .verify-icon {
-  font-size: 0.6rem;
+  font-size: 0.8rem;
+  color: #22c55e;
 }
 
-/* ==================== RESPONSIVE ==================== */
-@media (max-width: 1024px) {
-  .testimonial-card {
-    padding: 1.75rem 1.25rem 1.25rem;
-  }
-  
-  .profile-image {
-    width: 70px;
-    height: 70px;
-  }
+/* Card Animation on Hover */
+.testimonial-card-wrapper:hover .testimonial-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f5f7fa 100%);
 }
 
+/* Responsive Design */
 @media (max-width: 768px) {
+  .testimonial-card-wrapper {
+    padding: 10px;
+  }
+
   .testimonial-card {
-    padding: 1.5rem 1rem 1rem;
-    min-height: 240px;
+    padding: 20px;
   }
-  
-  .profile-section {
-    flex-direction: column;
-    text-align: center;
-    gap: 0.75rem;
+
+  .profile-image {
+    width: 60px;
+    height: 60px;
   }
-  
+
   .profile-name {
     font-size: 1rem;
   }
-  
-  .profile-image {
-    width: 65px;
-    height: 65px;
+
+  .profile-section {
+    gap: 14px;
   }
-  
-  .rating-section {
-    flex-direction: column;
-    gap: 0.5rem;
-    align-items: flex-start;
-  }
-  
-  .feedback-text {
-    font-size: 0.85rem;
-  }
-  
-  .quote-icon {
-    top: 1rem;
-    right: 1rem;
-  }
-  
+
   .quote-left {
-    font-size: 2rem;
+    font-size: 2.5rem;
   }
-  
-  .profile-date {
-    justify-content: center;
+
+  .stars-container .star {
+    font-size: 18px;
+  }
+
+  .feedback-text {
+    font-size: 0.9rem;
+  }
+
+  .rating-section {
+    gap: 10px;
   }
 }
 
-@media (max-width: 576px) {
-  .testimonial-card-wrapper {
-    padding: 0.5rem;
-  }
-  
+@media (max-width: 480px) {
   .testimonial-card {
-    padding: 1rem 0.75rem 0.75rem;
-    min-height: 200px;
+    padding: 16px;
+    border-radius: 16px;
   }
-  
+
   .profile-image {
-    width: 55px;
-    height: 55px;
+    width: 50px;
+    height: 50px;
   }
-  
+
   .profile-name {
     font-size: 0.95rem;
   }
-  
-  .stars-container .star {
-    font-size: 0.9rem;
+
+  .profile-status {
+    width: 20px;
+    height: 20px;
   }
-  
-  .rating-badge {
+
+  .status-icon {
     font-size: 0.6rem;
-    padding: 0.2rem 0.6rem;
   }
-  
-  .feedback-text {
-    font-size: 0.8rem;
-    -webkit-line-clamp: 3;
+
+  .profile-date {
+    font-size: 0.7rem;
   }
-  
-  .quote-left {
-    font-size: 1.5rem;
-  }
-  
+
   .badge-verified {
-    font-size: 0.55rem;
-    padding: 0.1rem 0.6rem;
+    font-size: 0.65rem;
+    padding: 1px 10px;
   }
-  
-  .footer-content {
-    flex-direction: column;
-    gap: 0.3rem;
-    align-items: flex-start;
+
+  .stars-container .star {
+    font-size: 16px;
   }
-}
 
-/* ==================== ANIMATIONS ==================== */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+  .rating-badge {
+    font-size: 0.7rem;
+    padding: 3px 12px;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
-.testimonial-card-wrapper:nth-child(1) { animation-delay: 0.1s; }
-.testimonial-card-wrapper:nth-child(2) { animation-delay: 0.2s; }
-.testimonial-card-wrapper:nth-child(3) { animation-delay: 0.3s; }
-.testimonial-card-wrapper:nth-child(4) { animation-delay: 0.4s; }
-
-/* ==================== SCROLLBAR STYLING ==================== */
-.testimonial-card::-webkit-scrollbar {
-  width: 4px;
-}
-
-.testimonial-card::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
-}
-
-.testimonial-card::-webkit-scrollbar-thumb {
-  background: #f59e0b;
-  border-radius: 10px;
-}
-
-/* ==================== DARK MODE SUPPORT ==================== */
-@media (prefers-color-scheme: light) {
-  .testimonial-card {
-    background: linear-gradient(145deg, #ffffff, #f3f4f6);
-    border-color: rgba(0, 0, 0, 0.08);
-  }
-  
-  .profile-name {
-    color: #1f2937;
-  }
-  
   .feedback-text {
-    color: #4b5563;
+    font-size: 0.85rem;
+    line-height: 1.6;
   }
-  
-  .testimonial-card:hover {
-    border-color: rgba(245, 158, 11, 0.3);
+
+  .feedback-section {
+    padding: 12px;
+  }
+
+  .quote-left {
+    font-size: 2rem;
+  }
+
+  .footer-label {
+    font-size: 0.7rem;
+  }
+
+  .footer-verified {
+    font-size: 0.7rem;
+  }
+
+  .verify-icon {
+    font-size: 0.7rem;
+  }
+}
+
+/* Dark Mode Support - Optional */
+@media (prefers-color-scheme: dark) {
+  .testimonial-card {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-color: rgba(255, 255, 255, 0.05);
+  }
+
+  .profile-name {
+    color: #e2e8f0;
+  }
+
+  .feedback-text {
+    color: #cbd5e1;
+  }
+
+  .feedback-section {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .footer-divider {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  }
+
+  .footer-label {
+    color: #94a3b8;
+  }
+
+  .badge-verified {
+    background: rgba(0, 176, 155, 0.2);
+    color: #5eead4;
+  }
+
+  .profile-date {
+    color: #94a3b8;
+  }
+
+  .star-empty {
+    color: #334155;
+  }
+
+  .quote-left {
+    color: #667eea;
   }
 }

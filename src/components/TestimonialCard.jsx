@@ -1,75 +1,3 @@
-// import React from 'react'
-// import profile from '../assets/profile.png'
-// import { FaStar } from "react-icons/fa";
-// import { serverUrl } from '../services/ServerUrl';
-
-// function TestimonialCard({testimonial}) {
-//   return (
-//     <>
-
-//       <div>
-
-
-//         <div className="card border-1 box-shadow bg-light p-5">
-
-//           <div style={{ display: 'flex', justifyContent: 'space-evenly' }}>
-//             <img className='ms-2 mt-3' style={{ width: '100px' }} src={testimonial.userId.profileImage?`${serverUrl}/uploads/${testimonial.userId.profileImage}`: {profile}} alt="" />
-
-//             <div>
-
-//               <h2 className='ms-4 mt-4'>{testimonial.userId.username}</h2>
-//               <p className='ms-4'>
-//                 Verified Reader
-
-
-//               </p>  </div>
-
-
-
-//           </div>
-
-//           <hr />
-
-
-//           <h3 className='fw-bolder text-warning'>feedback:</h3>
-//           <p>{testimonial.feedback}</p>
-
-
-//           <div className='ms-3'>
-//             <span>{"⭐".repeat(testimonial.rating)}</span>
-
-//             <button className='btn btn-success ms-3'>{testimonial.rating==5?"Excellent":testimonial.rating==4?"Average":testimonial.rating==3?"Good":"poor"}</button>
-
-//           </div>
-
-
-
-//         </div>
-
-
-
-
-
-
-//       </div>
-
-
-
-//     </>
-//   )
-// }
-
-// export default TestimonialCard
-
-
-
-
-
-
-
-
-
-
 import React, { useState } from 'react'
 import profile from '../assets/profile.png'
 import { FaStar, FaQuoteLeft, FaQuoteRight, FaCheckCircle, FaCalendar, FaUser } from "react-icons/fa"
@@ -79,7 +7,7 @@ import './TestimonialCard.css'
 function TestimonialCard({ testimonial }) {
   const [imageError, setImageError] = useState(false)
 
-  // SVG Fallback Avatar (no external file needed)
+  // SVG Fallback Avatar with Light Theme Gradient
   const getFallbackAvatar = () => {
     const name = testimonial.userId?.username || 'User'
     const initial = name.charAt(0).toUpperCase()
@@ -88,12 +16,12 @@ function TestimonialCard({ testimonial }) {
       <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
         <defs>
           <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
-            <stop offset="100%" style="stop-color:#fb923c;stop-opacity:1" />
+            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
           </linearGradient>
         </defs>
         <rect width="100" height="100" rx="50" fill="url(#grad)"/>
-        <text x="50" y="65" font-family="Arial" font-size="40" font-weight="bold" text-anchor="middle" fill="#1a0a0a">${initial}</text>
+        <text x="50" y="65" font-family="Arial" font-size="40" font-weight="bold" text-anchor="middle" fill="#ffffff">${initial}</text>
       </svg>
     `)}`
   }
@@ -118,6 +46,17 @@ function TestimonialCard({ testimonial }) {
       1: '#dc2626'
     }
     return colors[rating] || '#6b7280'
+  }
+
+  const getRatingGradient = (rating) => {
+    const gradients = {
+      5: 'linear-gradient(135deg, #22c55e, #16a34a)',
+      4: 'linear-gradient(135deg, #f59e0b, #d97706)',
+      3: 'linear-gradient(135deg, #f97316, #ea580c)',
+      2: 'linear-gradient(135deg, #ef4444, #dc2626)',
+      1: 'linear-gradient(135deg, #dc2626, #b91c1c)'
+    }
+    return gradients[rating] || 'linear-gradient(135deg, #6b7280, #4b5563)'
   }
 
   const getStars = (rating) => {
@@ -192,7 +131,7 @@ function TestimonialCard({ testimonial }) {
           <div 
             className="rating-badge"
             style={{ 
-              background: `linear-gradient(135deg, ${getRatingColor(testimonial.rating)}, ${getRatingColor(testimonial.rating)}dd)`
+              background: getRatingGradient(testimonial.rating)
             }}
           >
             {getRatingLabel(testimonial.rating)}

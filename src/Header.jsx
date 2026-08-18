@@ -1,62 +1,8 @@
-// import React, { useContext } from 'react'
-// import logo  from './assets/logo.png'
-// import { FaPowerOff } from "react-icons/fa6";
-// import { Navigate, useNavigate } from 'react-router-dom';
-// import { loginContext } from './context/ContextShare';
-
-// function Header() {
-// const {setLoginResponse}= useContext(loginContext)
-
-// const navigate=useNavigate()
-
-//   const logoutButton = ()=>{
-//     sessionStorage.removeItem("existingUser")
-//     sessionStorage.removeItem("token")
-    
-//     setLoginResponse(false)
-
-//     navigate("/")
-//   }
-
-//   return (
-//     <>
-//     <nav className='navbar bg-light'>
-//         <div>
-// <img className='ms-4' style={{width:'100px'}} src={logo} alt="" />
-// <h1>BLOG APP</h1>
-
-//         </div>
-
-
-//         <div>
-//             <button  onClick={logoutButton} style={{marginRight:'100px'}} className='btn btn-danger  '><FaPowerOff />Logout</button>
-//         </div>
-//     </nav>
-    
-//     </>
-//   )
-// }
-
-// export default Header
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import React, { useContext, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { FaPowerOff, FaUser, FaBlog, FaBars, FaTimes, FaHome, FaBook, FaEnvelope } from 'react-icons/fa'
-import { loginContext } from './context/ContextShare'  // ✅ Fixed: ./context instead of ../context
-import logo from './assets/logo.png'  // ✅ Fixed: ./assets instead of ./assets
+import { FaPowerOff, FaUser, FaBlog, FaBars, FaTimes, FaHome, FaBook, FaEnvelope, FaPenFancy } from 'react-icons/fa'
+import { loginContext } from './context/ContextShare'
+import logo from './assets/logo.png'
 import './Header.css'
 
 function Header() {
@@ -96,12 +42,13 @@ function Header() {
               src={logo} 
               alt="Blog App" 
               onError={(e) => {
-                e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Crect width='50' height='50' rx='12' fill='%23f59e0b'/%3E%3Ctext x='25' y='35' font-size='24' text-anchor='middle' fill='%231a0a0a' font-weight='bold'%3EB%3C/text%3E%3C/svg%3E"
+                e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Crect width='50' height='50' rx='12' fill='%23667eea'/%3E%3Ctext x='25' y='35' font-size='24' text-anchor='middle' fill='white' font-weight='bold'%3EB%3C/text%3E%3C/svg%3E"
               }}
             />
             <span className="logo-text">
-              BLOG<span className="logo-highlight">HOUSE</span>
+              Soul<span className="logo-highlight">Script</span>
             </span>
+            <span className="logo-badge">✧</span>
           </div>
         </Link>
 
@@ -109,15 +56,15 @@ function Header() {
         <div className="header-nav desktop-nav">
           <Link to="/" className="nav-link">
             <FaHome className="nav-icon" />
-            Home
+            <span>Home</span>
           </Link>
           <Link to="/blog" className="nav-link">
             <FaBlog className="nav-icon" />
-            Blogs
+            <span>Blogs</span>
           </Link>
-          <Link to="/contact" className="nav-link">
-            <FaEnvelope className="nav-icon" />
-            Contact
+          <Link to="/testimonial" className="nav-link">
+            <FaPenFancy className="nav-icon" />
+            <span>Testimonials</span>
           </Link>
         </div>
 
@@ -125,7 +72,7 @@ function Header() {
         <div className="header-right">
           <div className="user-info">
             <div className="user-avatar">
-              <FaUser className="avatar-icon" />
+              <span className="avatar-initials">{getUserInfo().charAt(0).toUpperCase()}</span>
             </div>
             <span className="username">{getUserInfo()}</span>
           </div>
@@ -147,11 +94,11 @@ function Header() {
         <div className="mobile-nav-content">
           <div className="mobile-user-info">
             <div className="mobile-user-avatar">
-              <FaUser className="avatar-icon" />
+              <span className="avatar-initials-large">{getUserInfo().charAt(0).toUpperCase()}</span>
             </div>
             <div className="mobile-user-details">
               <span className="mobile-username">{getUserInfo()}</span>
-              <span className="mobile-user-role">Blogger</span>
+              <span className="mobile-user-role">✧ Blogger</span>
             </div>
           </div>
 
@@ -164,9 +111,9 @@ function Header() {
               <FaBlog className="mobile-nav-icon" />
               Blogs
             </Link>
-            <Link to="/contact" className="mobile-nav-link" onClick={closeMobileMenu}>
-              <FaEnvelope className="mobile-nav-icon" />
-              Contact
+            <Link to="/testimonial" className="mobile-nav-link" onClick={closeMobileMenu}>
+              <FaPenFancy className="mobile-nav-icon" />
+              Testimonials
             </Link>
             <button className="mobile-logout-btn" onClick={logoutButton}>
               <FaPowerOff className="mobile-nav-icon" />
