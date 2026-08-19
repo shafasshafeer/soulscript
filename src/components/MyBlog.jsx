@@ -56,30 +56,85 @@ function MyBlog() {
     }
   }
 
-  const DeleteBlog = async (id) => {
+  // const DeleteBlog = async (id) => {
+  //   setIsLoading(true)
+  //   try {
+  //     const result = await deleteBlogApi(id)
+  //     if (result.status === 200) {
+  //       setDeleteStatus(true)
+  //       setShowDeleteModal(false)
+  //       toast.success("Blog deleted successfully! 🗑️", {
+  //         autoClose: 2000
+  //       })
+  //     } else {
+  //       toast.error("Failed to delete blog", {
+  //         autoClose: 2000
+  //       })
+  //     }
+  //   } catch (error) {
+  //     console.error("Delete error:", error)
+  //     toast.error("Network error. Please try again.", {
+  //       autoClose: 2000
+  //     })
+  //   } finally {
+  //     setIsLoading(false)
+  //   }
+  // }
+
+  // components/MyBlog.jsx - Update DeleteBlog
+
+const DeleteBlog = async (id) => {
+    console.log('🗑️ Deleting blog:', id)
+    
     setIsLoading(true)
     try {
-      const result = await deleteBlogApi(id)
-      if (result.status === 200) {
-        setDeleteStatus(true)
-        setShowDeleteModal(false)
-        toast.success("Blog deleted successfully! 🗑️", {
-          autoClose: 2000
-        })
-      } else {
-        toast.error("Failed to delete blog", {
-          autoClose: 2000
-        })
-      }
+        // ✅ Check token first
+        const token = getSafeToken()
+        console.log('🔑 Token:', token ? 'Present ✅' : 'Missing ❌')
+        
+        if (!token) {
+            toast.error("Please login to delete a blog", {
+                autoClose: 2000
+            })
+            setIsLoading(false)
+            return
+        }
+        
+        const result = await deleteBlogApi(id)
+        console.log('📥 Delete result:', result)
+        
+        if (result.status === 200) {
+            setDeleteStatus(true)
+            setShowDeleteModal(false)
+            toast.success("Blog deleted successfully! 🗑️", {
+                autoClose: 2000
+            })
+        } else if (result.status === 401) {
+            toast.error("Session expired. Please login again.", {
+                autoClose: 2000
+            })
+        } else if (result.status === 403) {
+            toast.error("You don't have permission to delete this blog.", {
+                autoClose: 2000
+            })
+        } else if (result.status === 404) {
+            toast.error("Blog not found.", {
+                autoClose: 2000
+            })
+        } else {
+            toast.error(result.data?.message || result.error || "Failed to delete blog", {
+                autoClose: 2000
+            })
+        }
     } catch (error) {
-      console.error("Delete error:", error)
-      toast.error("Network error. Please try again.", {
-        autoClose: 2000
-      })
+        console.error("❌ Delete error:", error)
+        toast.error("Network error. Please try again.", {
+            autoClose: 2000
+        })
     } finally {
-      setIsLoading(false)
+        setIsLoading(false)
     }
-  }
+}
 
   const UserBlog = async () => {
     try {

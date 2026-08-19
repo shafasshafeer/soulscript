@@ -107,42 +107,8 @@ function Dashboard() {
       <div className="dashboard-content">
         {/* Stats Cards */}
         <div className="stats-grid">
-          <div className="stat-card">
-            <div className="stat-icon-wrapper blog-icon">
-              <FaBlog className="stat-icon" />
-            </div>
-            <div className="stat-info">
-              <h3 className="stat-number">12</h3>
-              <p className="stat-label">Total Blogs</p>
-            </div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-icon-wrapper history-icon">
-              <FaHistory className="stat-icon" />
-            </div>
-            <div className="stat-info">
-              <h3 className="stat-number">48</h3>
-              <p className="stat-label">Read History</p>
-            </div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-icon-wrapper review-icon">
-              <FaComments className="stat-icon" />
-            </div>
-            <div className="stat-info">
-              <h3 className="stat-number">24</h3>
-              <p className="stat-label">Reviews</p>
-            </div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-icon-wrapper rating-icon">
-              <FaChartLine className="stat-icon" />
-            </div>
-            <div className="stat-info">
-              <h3 className="stat-number">4.8</h3>
-              <p className="stat-label">Avg Rating</p>
-            </div>
-          </div>
+          
+         
         </div>
 
         {/* Main Content */}
