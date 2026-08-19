@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { toast } from 'react-toastify'  // ✅ Keep ToastContainer here
+import { toast, ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import { FaStar, FaHistory, FaPlus, FaTimes, FaUser, FaBlog, FaComments, FaArrowRight, FaChartLine } from 'react-icons/fa'
 import Profile from '../components/Profile'
@@ -18,6 +18,20 @@ function Dashboard() {
   const [show, setShow] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
 
+  // ✅ FIXED: Safe function to get token - handles "undefined" string
+  const getSafeToken = () => {
+    try {
+      const tokenData = sessionStorage.getItem("token")
+      if (!tokenData || tokenData === 'undefined' || tokenData === 'null') {
+        return null
+      }
+      return JSON.parse(tokenData)
+    } catch (error) {
+      console.error('Error parsing token:', error)
+      return null
+    }
+  }
+
   const handleClose = () => {
     setTestimonialData({
       feedback: "",
@@ -28,6 +42,7 @@ function Dashboard() {
 
   const handleShow = () => setShow(true)
 
+  // ✅ FIXED: Add Testimonial with safe token function
   const addTestimonial = async () => {
     const { feedback, rating } = testimonialData
     
@@ -38,34 +53,37 @@ function Dashboard() {
 
     setIsLoading(true)
 
-    const token = JSON.parse(sessionStorage.getItem("token"))
+    const token = getSafeToken()
 
-    if (token) {
-      const reqHeader = {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${token}`
-      }
-
-      try {
-        const result = await AddTestimonialsApi(testimonialData, reqHeader)
-
-        if (result.status === 200) {
-          toast.success("Testimonial added successfully! 🎉")
-          setTestimonialData({
-            feedback: "",
-            rating: ""
-          })
-          handleClose()
-        } else {
-          toast.error("Something went wrong. Please try again.")
-        }
-      } catch (error) {
-        toast.error("Network error. Please try again.")
-      } finally {
-        setIsLoading(false)
-      }
-    } else {
+    if (!token) {
       toast.warning("Please login to add a testimonial.")
+      setIsLoading(false)
+      return
+    }
+
+    const reqHeader = {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${token}`
+    }
+
+    try {
+      const result = await AddTestimonialsApi(testimonialData, reqHeader)
+      console.log('📥 Add testimonial result:', result)
+
+      if (result.status === 200 || result.status === 201) {
+        toast.success("Testimonial added successfully! 🎉")
+        setTestimonialData({
+          feedback: "",
+          rating: ""
+        })
+        handleClose()
+      } else {
+        toast.error(result.data?.message || "Something went wrong. Please try again.")
+      }
+    } catch (error) {
+      console.error('❌ Error adding testimonial:', error)
+      toast.error("Network error. Please try again.")
+    } finally {
       setIsLoading(false)
     }
   }
@@ -137,7 +155,7 @@ function Dashboard() {
                 My Blogs
               </h2>
               <div className="section-actions">
-                {/* <AddBlog /> */}
+                <AddBlog />  {/* ✅ Add Blog button - UNCOMMENTED */}
               </div>
             </div>
             <div className="my-blogs-wrapper">
@@ -258,8 +276,8 @@ function Dashboard() {
         </div>
       </div>
 
-      {/* ✅ Only ONE ToastContainer */}
-      {/* <ToastContainer
+      {/* ✅ ONLY ONE ToastContainer in the entire app */}
+      <ToastContainer
         position="top-right"
         autoClose={2000}
         hideProgressBar={false}
@@ -270,7 +288,7 @@ function Dashboard() {
         draggable
         pauseOnHover
         theme="light"
-      /> */}
+      />
     </div>
   )
 }

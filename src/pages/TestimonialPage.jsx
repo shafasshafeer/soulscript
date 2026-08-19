@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { FaStar, FaQuoteLeft, FaUsers, FaComment, FaArrowLeft, FaHeart } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
-import { ToastContainer, toast } from 'react-toastify'
+import {  toast } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import TestimonialCard from '../components/TestimonialCard'
 import { getTestimonialApi } from '../services/allApis'
@@ -163,18 +163,7 @@ function TestimonialPage() {
         )}
       </div>
 
-      <ToastContainer
-        position="top-right"
-        autoClose={2000}
-        hideProgressBar={false}
-        newestOnTop
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="light"
-      />
+    
     </div>
   )
 }

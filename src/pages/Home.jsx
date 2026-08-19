@@ -14,10 +14,29 @@ function Home() {
   const [token, setToken] = useState("")
   const [homeBlog, setHomeBlog] = useState([])
   const [getAlltestimonilas, setGetAllTestimonials] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
 
   const AllTestimonials = async () => {
-    const result = await getTestimonialApi()
-    setGetAllTestimonials(result.data)
+    try {
+      const result = await getTestimonialApi()
+      console.log('📥 Testimonials API Response:', result)
+      
+      // ✅ Extract data from response correctly
+      let testimonials = []
+      if (result?.data?.data) {
+        testimonials = result.data.data
+      } else if (result?.data && Array.isArray(result.data)) {
+        testimonials = result.data
+      } else if (Array.isArray(result)) {
+        testimonials = result
+      }
+      
+      console.log('✅ Testimonials found:', testimonials.length)
+      setGetAllTestimonials(testimonials)
+    } catch (error) {
+      console.error('❌ Error fetching testimonials:', error)
+      setGetAllTestimonials([])
+    }
   }
 
   const settings = {
@@ -48,16 +67,41 @@ function Home() {
   };
 
   const getHomeBlog = async () => {
-    const result = await getHomeBlogeApi()
-    setHomeBlog(result.data)
+    try {
+      const result = await getHomeBlogeApi()
+      console.log('📥 Blogs API Response:', result)
+      
+      // ✅ Extract data from response correctly
+      let blogs = []
+      if (result?.data?.data) {
+        blogs = result.data.data
+      } else if (result?.data && Array.isArray(result.data)) {
+        blogs = result.data
+      } else if (Array.isArray(result)) {
+        blogs = result
+      }
+      
+      console.log('✅ Blogs found:', blogs.length)
+      setHomeBlog(blogs)
+    } catch (error) {
+      console.error('❌ Error fetching blogs:', error)
+      setHomeBlog([])
+    }
   }
 
   useEffect(() => {
     if (sessionStorage.getItem("token")) {
       setToken(sessionStorage.getItem("token"))
     }
-    getHomeBlog()
-    AllTestimonials()
+    
+    // ✅ Fetch data in parallel
+    const fetchData = async () => {
+      setIsLoading(true)
+      await Promise.all([getHomeBlog(), AllTestimonials()])
+      setIsLoading(false)
+    }
+    
+    fetchData()
   }, [])
 
   return (
@@ -169,7 +213,11 @@ function Home() {
       </section>
 
       {/* Latest Blogs Section */}
-      {homeBlog?.length > 0 && (
+      {isLoading ? (
+        <div className="loading-container">
+          <p>Loading blogs...</p>
+        </div>
+      ) : homeBlog?.length > 0 ? (
         <section className="blogs-section">
           <div className="blogs-container">
             <div className="section-header">
@@ -200,6 +248,24 @@ function Home() {
             </div>
           </div>
         </section>
+      ) : (
+        <section className="blogs-section">
+          <div className="blogs-container">
+            <div className="section-header">
+              <span className="section-badge">Featured Content</span>
+              <h2 className="section-title">
+                Latest <span className="section-title-gradient">Blogs</span>
+              </h2>
+              <p className="section-description">
+                Discover the most recent stories from our talented community
+              </p>
+            </div>
+            <div className="empty-state">
+              <p className="empty-title">No blogs yet</p>
+              <p className="empty-subtitle">Be the first to share your story</p>
+            </div>
+          </div>
+        </section>
       )}
 
       {/* Testimonials Section */}
@@ -219,7 +285,11 @@ function Home() {
           </div>
 
           <div className="slider-container">
-            {getAlltestimonilas?.length > 0 ? (
+            {isLoading ? (
+              <div className="loading-container">
+                <p>Loading testimonials...</p>
+              </div>
+            ) : getAlltestimonilas?.length > 0 ? (
               <Slider {...settings}>
                 {getAlltestimonilas.map((item) => (
                   <div className="slider-item" key={item._id}>

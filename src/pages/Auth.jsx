@@ -22,9 +22,6 @@ function Auth({ register }) {
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
 
-  // Toast auto-dismiss is now handled by ToastContainer autoClose
-  // We'll also ensure navigation happens after toast disappears
-
   const handleRegister = async (e) => {
     e.preventDefault()
     setIsLoading(true)
@@ -39,32 +36,41 @@ function Auth({ register }) {
 
     try {
       const result = await registerApi(userDetails)
+      console.log('📝 Register result:', result)
       
       if (result.status === 201) {
         toast.success("Registration successful! 🎉", {
-          autoClose: 2000,
-          onClose: () => navigate('/login')
+          autoClose: 1500,
         })
+        
         setUserDetails({
           username: "",
           email: "",
           password: ""
         })
-      } else if (result.status === 401) {
+        
+        setTimeout(() => {
+          console.log('🔄 Navigating to login page...')
+          navigate('/login')
+        }, 1600)
+        
+      } else if (result.status === 409) {
         toast.warning("User already exists! Please login.", {
-          autoClose: 2000,
-          onClose: () => navigate('/login')
+          autoClose: 1500,
         })
-        setUserDetails({
-          username: "",
-          email: "",
-          password: ""
-        })
+        
+        setTimeout(() => {
+          navigate('/login')
+        }, 1600)
+        
       } else {
-        toast.warning("Something went wrong. Please try again.")
+        toast.warning(result.data?.message || "Something went wrong. Please try again.")
+        setIsLoading(false)
       }
     } catch (error) {
+      console.error('❌ Register error:', error)
       toast.error("Network error. Please try again.")
+      setIsLoading(false)
     } finally {
       setIsLoading(false)
     }
@@ -84,27 +90,64 @@ function Auth({ register }) {
 
     try {
       const result = await loginApi({ email, password })
+      console.log('🔐 Full Login result:', result)
+      console.log('🔐 Status:', result.status)
+      console.log('🔐 Data:', result.data)
+      
+      // ✅ Check for token in different possible locations
+      let token = null
+      let user = null
 
-      if (result.status === 200) {
+      // Check if token exists in response
+      if (result.data?.token) {
+        token = result.data.token
+        user = result.data.existingUser || result.data.user
+      } else if (result.data?.data?.token) {
+        token = result.data.data.token
+        user = result.data.data.existingUser || result.data.data.user
+      }
+
+      console.log('🔑 Extracted token:', token)
+      console.log('👤 Extracted user:', user)
+
+      if (result.status === 200 && token) {
         toast.success("Login successful! Welcome back! 🎉", {
-          autoClose: 2000,
-          onClose: () => {
-            setLoginResponse(true)
-            setUserDetails({
-              username: "",
-              email: "",
-              password: ""
-            })
-            sessionStorage.setItem("existingUser", JSON.stringify(result.data.existingUser))
-            sessionStorage.setItem("token", JSON.stringify(result.data.token))
-            navigate('/')
-          }
+          autoClose: 1500,
         })
+        
+        setLoginResponse(true)
+        setUserDetails({
+          username: "",
+          email: "",
+          password: ""
+        })
+        
+        // ✅ Store token and user
+        sessionStorage.setItem("existingUser", JSON.stringify(user))
+        sessionStorage.setItem("token", JSON.stringify(token))
+        
+        // ✅ Verify storage immediately
+        const storedToken = sessionStorage.getItem("token")
+        const storedUser = sessionStorage.getItem("existingUser")
+        console.log('📦 Token stored:', storedToken ? '✅ Yes' : '❌ No')
+        console.log('📦 User stored:', storedUser ? '✅ Yes' : '❌ No')
+        console.log('🔑 Token value:', storedToken)
+        console.log('👤 User value:', storedUser)
+        
+        setTimeout(() => {
+          console.log('🔄 Navigating to home page...')
+          navigate('/')
+        }, 1600)
+        
       } else {
-        toast.warning("Invalid credentials. Please try again.")
+        console.log('❌ Login failed:', result.data?.message || 'No token received')
+        toast.warning(result.data?.message || "Invalid credentials. Please try again.")
+        setIsLoading(false)
       }
     } catch (error) {
+      console.error('❌ Login error:', error)
       toast.error("Network error. Please try again.")
+      setIsLoading(false)
     } finally {
       setIsLoading(false)
     }
@@ -278,19 +321,6 @@ function Auth({ register }) {
           </div>
         </div>
       </div>
-
-      <ToastContainer
-        position="top-right"
-        autoClose={2000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="light"
-      />
     </div>
   )
 }

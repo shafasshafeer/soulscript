@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useRef, useState } from 'react'
 import { FaPlus, FaImage, FaHeading, FaUser, FaTag, FaFileAlt, FaUpload, FaCamera, FaTimes } from 'react-icons/fa'
 import { Modal, Button } from 'react-bootstrap'
-import { toast } from 'react-toastify'  // ✅ Only import toast, NOT ToastContainer
+import { toast } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import { AddBlogApi } from '../services/allApis'
 import { addContext } from '../context/ContextShare'
@@ -23,6 +23,24 @@ function AddBlog() {
   })
 
   const { setAddResponse } = useContext(addContext)
+
+  // ✅ Safe function to get token - handles "undefined" string
+  const getSafeToken = () => {
+    try {
+      const tokenData = sessionStorage.getItem("token")
+      console.log('🔍 Checking token in sessionStorage:', tokenData)
+      if (!tokenData || tokenData === 'undefined' || tokenData === 'null') {
+        console.log('❌ No valid token found')
+        return null
+      }
+      const parsed = JSON.parse(tokenData)
+      console.log('✅ Token parsed successfully')
+      return parsed
+    } catch (error) {
+      console.error('❌ Error parsing token:', error)
+      return null
+    }
+  }
 
   // Handle show modal
   const handleShow = () => {
@@ -143,8 +161,8 @@ function AddBlog() {
         console.log(pair[0] + ': ' + (pair[1] instanceof File ? pair[1].name : pair[1]))
       }
 
-      // Get token
-      const token = JSON.parse(sessionStorage.getItem("token"))
+      // ✅ Use safe token function
+      const token = getSafeToken()
       console.log('🔑 Token:', token ? 'Present' : 'Missing')
 
       if (!token) {
@@ -231,6 +249,12 @@ function AddBlog() {
       }
     }
   }, [blogDetails.blogImage])
+
+  // ✅ Check login status when component mounts
+  useEffect(() => {
+    const token = getSafeToken()
+    console.log('🔍 AddBlog mounted - Token:', token ? 'Present ✅' : 'Missing ❌')
+  }, [])
 
   return (
     <>
@@ -386,7 +410,7 @@ function AddBlog() {
         </Modal.Footer>
       </Modal>
 
-      {/* ❌ REMOVED ToastContainer from here */}
+      {/* ❌ ToastContainer REMOVED - Only in Dashboard.jsx */}
     </>
   )
 }

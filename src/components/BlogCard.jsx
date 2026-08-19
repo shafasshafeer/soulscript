@@ -1,10 +1,12 @@
+// components/BlogCard.jsx
+
 import React, { useState } from 'react'
 import { Card, Modal } from 'react-bootstrap'
 import { FaUser, FaCalendar, FaBookOpen, FaEye, FaHeart, FaShare, FaTimes } from 'react-icons/fa'
+import { toast } from 'react-toastify'  // ✅ Only import toast, NOT ToastContainer
+import 'react-toastify/dist/ReactToastify.css'
 import { serverUrl } from '../services/ServerUrl'
 import { historyApi } from '../services/allApis'
-import { ToastContainer, toast } from 'react-toastify'
-import 'react-toastify/dist/ReactToastify.css'
 import './BlogCard.css'
 
 function BlogCard({ blog }) {
@@ -61,7 +63,7 @@ function BlogCard({ blog }) {
     }
   }
 
-  // Generate SVG fallback image (Light theme)
+  // Generate SVG fallback image
   const generateFallbackImage = (text = 'No Image') => {
     const encodedText = encodeURIComponent(text || 'No Image')
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`
@@ -228,18 +230,7 @@ function BlogCard({ blog }) {
         </Modal.Body>
       </Modal>
 
-      <ToastContainer
-        position="top-right"
-        autoClose={2000}
-        hideProgressBar={false}
-        newestOnTop
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="light"
-      />
+      {/* ❌ REMOVED ToastContainer from here */}
     </>
   )
 }

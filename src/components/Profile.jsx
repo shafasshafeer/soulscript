@@ -21,6 +21,36 @@ function Profile() {
   const [isLoading, setIsLoading] = useState(false)
   const { setProfileResponse } = useContext(profileContext)
 
+  // ✅ FIXED: Safe function to get token - handles "undefined" string
+  const getSafeToken = () => {
+    try {
+      const tokenData = sessionStorage.getItem("token")
+      // Check for null, undefined, or the string "undefined"
+      if (!tokenData || tokenData === 'undefined' || tokenData === 'null') {
+        return null
+      }
+      return JSON.parse(tokenData)
+    } catch (error) {
+      console.error('Error parsing token:', error)
+      return null
+    }
+  }
+
+  // ✅ FIXED: Safe function to get user - handles "undefined" string
+  const getSafeUser = () => {
+    try {
+      const userData = sessionStorage.getItem("existingUser")
+      // Check for null, undefined, or the string "undefined"
+      if (!userData || userData === 'undefined' || userData === 'null') {
+        return null
+      }
+      return JSON.parse(userData)
+    } catch (error) {
+      console.error('Error parsing user data:', error)
+      return null
+    }
+  }
+
   const updateProfile = async () => {
     const { username, phoneNumber, email, password, profileImage } = profileData
 
@@ -45,7 +75,8 @@ function Profile() {
       reqBody.append("profileImage", existingImage)
     }
 
-    const token = JSON.parse(sessionStorage.getItem("token"))
+    // ✅ FIXED: Use safe token function
+    const token = getSafeToken()
 
     if (token) {
       const reqHeader = {
@@ -95,9 +126,10 @@ function Profile() {
     }
   }
 
+  // ✅ FIXED: Safe user parsing
   useEffect(() => {
-    if (sessionStorage.getItem("existingUser")) {
-      const user = JSON.parse(sessionStorage.getItem("existingUser"))
+    const user = getSafeUser()
+    if (user) {
       setProfileData({
         ...profileData,
         username: user.username || "",

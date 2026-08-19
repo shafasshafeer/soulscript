@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { FaSearch, FaBlog, FaLock, FaArrowRight, FaTimes } from 'react-icons/fa'
-import { ToastContainer, toast } from 'react-toastify'
+import { toast } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import Header from '../Header'
 import BlogCard from '../components/BlogCard'
@@ -18,7 +18,20 @@ function Blog() {
     setIsLoading(true)
     try {
       const result = await AllblogsApi(searchKey)
-      setAllBlog(result.data)
+      console.log('📥 All blogs response:', result)
+      
+      // ✅ Fix: Extract data correctly
+      let blogs = []
+      if (result?.data?.data) {
+        blogs = result.data.data
+      } else if (result?.data && Array.isArray(result.data)) {
+        blogs = result.data
+      } else if (Array.isArray(result)) {
+        blogs = result
+      }
+      
+      console.log('✅ Blogs found:', blogs.length)
+      setAllBlog(blogs)
     } catch (error) {
       console.error("Error fetching blogs:", error)
       toast.error("Failed to load blogs", {
@@ -100,7 +113,7 @@ function Blog() {
                 <>
                   {allBlog?.length > 0 ? (
                     <div className="blog-grid">
-                      {allBlog?.map((item) => (
+                      {allBlog.map((item) => (
                         <div className="blog-grid-item" key={item._id}>
                           <BlogCard blog={item} />
                         </div>
@@ -147,19 +160,6 @@ function Blog() {
           )}
         </div>
       </div>
-
-      <ToastContainer
-        position="top-right"
-        autoClose={2000}
-        hideProgressBar={false}
-        newestOnTop
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="light"
-      />
     </>
   )
 }

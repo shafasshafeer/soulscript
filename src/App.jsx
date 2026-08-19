@@ -10,7 +10,6 @@ import TestimonialPage from './pages/TestimonialPage'
 import Dashbord from './pages/Dashbord'
 import ReadHistory from './pages/ReadHistory'
 import PageNotFound from './pages/PageNotFound'
-import { ToastContainer } from 'react-toastify'
 import { useContext } from 'react'
 import { loginContext } from './context/ContextShare'
 
@@ -32,7 +31,6 @@ const {loginResponse}=useContext(loginContext)
 
 
 
-      <ToastContainer style={{zIndex:"10000"}} />
 
 
       <Routes>

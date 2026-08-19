@@ -10,17 +10,31 @@ function Header() {
   const navigate = useNavigate()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
+  // ✅ FIXED: Get user info from session with error handling - handles "undefined" string
+  const getUserInfo = () => {
+    try {
+      const userData = sessionStorage.getItem("existingUser")
+      // Check for null, undefined, or the string "undefined"
+      if (!userData || userData === 'undefined' || userData === 'null') {
+        return "User"
+      }
+      const user = JSON.parse(userData)
+      return user?.username || "User"
+    } catch (error) {
+      console.error('Error parsing user data:', error)
+      return "User"
+    }
+  }
+
+  // ✅ Store user info to avoid calling function multiple times
+  const userInfo = getUserInfo()
+  const userInitial = userInfo.charAt(0).toUpperCase()
+
   const logoutButton = () => {
     sessionStorage.removeItem("existingUser")
     sessionStorage.removeItem("token")
     setLoginResponse(false)
     navigate("/")
-  }
-
-  // Get user info from session
-  const getUserInfo = () => {
-    const user = JSON.parse(sessionStorage.getItem("existingUser"))
-    return user?.username || "User"
   }
 
   const toggleMobileMenu = () => {
@@ -72,9 +86,9 @@ function Header() {
         <div className="header-right">
           <div className="user-info">
             <div className="user-avatar">
-              <span className="avatar-initials">{getUserInfo().charAt(0).toUpperCase()}</span>
+              <span className="avatar-initials">{userInitial}</span>
             </div>
-            <span className="username">{getUserInfo()}</span>
+            <span className="username">{userInfo}</span>
           </div>
 
           <button className="logout-btn" onClick={logoutButton}>
@@ -94,10 +108,10 @@ function Header() {
         <div className="mobile-nav-content">
           <div className="mobile-user-info">
             <div className="mobile-user-avatar">
-              <span className="avatar-initials-large">{getUserInfo().charAt(0).toUpperCase()}</span>
+              <span className="avatar-initials-large">{userInitial}</span>
             </div>
             <div className="mobile-user-details">
-              <span className="mobile-username">{getUserInfo()}</span>
+              <span className="mobile-username">{userInfo}</span>
               <span className="mobile-user-role">✧ Blogger</span>
             </div>
           </div>

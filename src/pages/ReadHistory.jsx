@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { MdDelete } from "react-icons/md"
 import { FaHistory, FaTrash, FaBookOpen, FaUser, FaClock, FaArrowLeft, FaSearch } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
-import { ToastContainer, toast } from 'react-toastify'
+import {  toast } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import { deleteHistoryApi, readHistoryApi } from '../services/allApis'
 import './ReadHistory.css'
@@ -244,18 +244,7 @@ function ReadHistory() {
         )}
       </div>
 
-      <ToastContainer
-        position="top-right"
-        autoClose={2000}
-        hideProgressBar={false}
-        newestOnTop
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="light"
-      />
+     
     </div>
   )
 }
